@@ -1,0 +1,526 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quiz Module 2 - Les Conditionnelles en Python</title>
+    <style>
+        @media print {
+            body {
+                margin: 0;
+                padding: 20px;
+            }
+            .no-print {
+                display: none;
+            }
+            .selected {
+                background-color: #e3e3e3 !important;
+                print-color-adjust: exact;
+                -webkit-print-color-adjust: exact;
+            }
+        }
+        
+        body {
+            font-family: Arial, sans-serif;
+            line-height: 1.6;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+            color: #333;
+        }
+        
+        h1 {
+            color: #2c3e50;
+            border-bottom: 3px solid #e74c3c;
+            padding-bottom: 10px;
+            margin-bottom: 30px;
+        }
+        
+        h2 {
+            color: #34495e;
+            margin-top: 30px;
+            margin-bottom: 15px;
+        }
+        
+        .instructions {
+            background-color: #ecf0f1;
+            padding: 15px;
+            border-radius: 5px;
+            margin-bottom: 30px;
+            font-style: italic;
+        }
+        
+        .question {
+            margin-bottom: 25px;
+            page-break-inside: avoid;
+        }
+        
+        .code-block {
+            background-color: #f4f4f4;
+            padding: 10px;
+            border-radius: 5px;
+            font-family: 'Courier New', monospace;
+            margin: 10px 0;
+            overflow-x: auto;
+        }
+        
+        .options {
+            margin-left: 20px;
+            line-height: 2;
+        }
+        
+        .option-label {
+            display: block;
+            margin-bottom: 8px;
+            padding: 10px;
+            border: 2px solid #e0e0e0;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            user-select: none;
+        }
+        
+        .option-label:hover {
+            background-color: #f8f9fa;
+            border-color: #e74c3c;
+        }
+        
+        .option-label.selected {
+            background-color: #ffe3e3;
+            border-color: #e74c3c;
+            font-weight: bold;
+        }
+        
+        input[type="radio"] {
+            display: none;
+        }
+        
+        pre {
+            background-color: #f4f4f4;
+            padding: 10px;
+            border-radius: 5px;
+            overflow-x: auto;
+            margin: 10px 0;
+            white-space: pre-wrap;
+        }
+        
+        code {
+            background-color: #f4f4f4;
+            padding: 2px 4px;
+            border-radius: 3px;
+            font-family: 'Courier New', monospace;
+        }
+        
+        .student-info {
+            border: 1px solid #ddd;
+            padding: 20px;
+            margin-bottom: 30px;
+            border-radius: 5px;
+        }
+        
+        .student-info input {
+            border: none;
+            border-bottom: 1px solid #666;
+            padding: 5px;
+            font-size: 16px;
+            width: 300px;
+        }
+        
+        .student-info p {
+            margin: 10px 0;
+        }
+        
+        .button-container {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+        
+        .button {
+            background-color: #e74c3c;
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+        
+        .button:hover {
+            background-color: #c0392b;
+        }
+        
+        .reset-button {
+            background-color: #95a5a6;
+        }
+        
+        .reset-button:hover {
+            background-color: #7f8c8d;
+        }
+        
+        hr {
+            margin: 20px 0;
+            border: none;
+            border-top: 1px solid #ddd;
+        }
+        
+        .progress {
+            background-color: #f0f0f0;
+            border-radius: 10px;
+            height: 20px;
+            margin-bottom: 20px;
+            overflow: hidden;
+        }
+        
+        .progress-bar {
+            background-color: #e74c3c;
+            height: 100%;
+            width: 0%;
+            transition: width 0.3s ease;
+            text-align: center;
+            line-height: 20px;
+            color: white;
+            font-size: 12px;
+        }
+    </style>
+</head>
+<body>
+    <div class="button-container no-print">
+        <button class="button" onclick="window.print()">Imprimer / Sauvegarder en PDF</button>
+        <button class="button reset-button" onclick="resetQuiz()">Réinitialiser</button>
+    </div>
+    
+    <h1>Quiz Module 2 - Les Conditionnelles en Python</h1>
+    
+    <div class="student-info">
+        <p><strong>Nom :</strong> <input type="text" placeholder="Entrez votre nom"></p>
+        <p><strong>Date :</strong> <input type="date"></p>
+    </div>
+    
+    <div class="progress no-print">
+        <div class="progress-bar" id="progressBar">0%</div>
+    </div>
+    
+    <div class="instructions">
+        <strong>Instructions :</strong> Pour chaque question, cliquez sur la réponse de votre choix. Votre sélection sera mise en évidence. Vous pouvez changer votre réponse à tout moment.
+    </div>
+    
+    <form id="quizForm">
+        <div class="question">
+            <h2>Question 1</h2>
+            <p>Quelle est la différence entre <code>=</code> et <code>==</code> en Python ?</p>
+            <div class="options">
+                <label class="option-label">
+                    <input type="radio" name="q1" value="a">
+                    a) Il n'y a pas de différence, les deux sont interchangeables
+                </label>
+                <label class="option-label">
+                    <input type="radio" name="q1" value="b">
+                    b) <code>=</code> est pour l'assignation, <code>==</code> est pour la comparaison
+                </label>
+                <label class="option-label">
+                    <input type="radio" name="q1" value="c">
+                    c) <code>==</code> est pour l'assignation, <code>=</code> est pour la comparaison
+                </label>
+                <label class="option-label">
+                    <input type="radio" name="q1" value="d">
+                    d) <code>=</code> est une erreur de syntaxe en Python
+                </label>
+            </div>
+        </div>
+        
+        <hr>
+        
+        <div class="question">
+            <h2>Question 2</h2>
+            <p>Que retourne l'expression <code>5 % 2</code> en Python ?</p>
+            <div class="options">
+                <label class="option-label">
+                    <input type="radio" name="q2" value="a">
+                    a) 2.5
+                </label>
+                <label class="option-label">
+                    <input type="radio" name="q2" value="b">
+                    b) 2
+                </label>
+                <label class="option-label">
+                    <input type="radio" name="q2" value="c">
+                    c) 1
+                </label>
+                <label class="option-label">
+                    <input type="radio" name="q2" value="d">
+                    d) 0
+                </label>
+            </div>
+        </div>
+        
+        <hr>
+        
+        <div class="question">
+            <h2>Question 3</h2>
+            <p>Quel est le problème avec ce code ?</p>
+            <pre>if x < y:
+    print("x est inférieur à y")
+if x > y:
+    print("x est supérieur à y")
+if x == y:
+    print("x est égal à y")</pre>
+            <div class="options">
+                <label class="option-label">
+                    <input type="radio" name="q3" value="a">
+                    a) Il y a une erreur de syntaxe
+                </label>
+                <label class="option-label">
+                    <input type="radio" name="q3" value="b">
+                    b) Le code évalue toutes les conditions même si la première est vraie
+                </label>
+                <label class="option-label">
+                    <input type="radio" name="q3" value="c">
+                    c) Les variables x et y ne sont pas définies
+                </label>
+                <label class="option-label">
+                    <input type="radio" name="q3" value="d">
+                    d) Il manque des deux-points après chaque condition
+                </label>
+            </div>
+        </div>
+        
+        <hr>
+        
+        <div class="question">
+            <h2>Question 4</h2>
+            <p>Quelle expression est équivalente à <code>if x != y:</code> ?</p>
+            <div class="options">
+                <label class="option-label">
+                    <input type="radio" name="q4" value="a">
+                    a) <code>if x < y or x > y:</code>
+                </label>
+                <label class="option-label">
+                    <input type="radio" name="q4" value="b">
+                    b) <code>if not x == y:</code>
+                </label>
+                <label class="option-label">
+                    <input type="radio" name="q4" value="c">
+                    c) Les deux options a) et b) sont correctes
+                </label>
+                <label class="option-label">
+                    <input type="radio" name="q4" value="d">
+                    d) <code>if x is not y:</code>
+                </label>
+            </div>
+        </div>
+        
+        <hr>
+        
+        <div class="question">
+            <h2>Question 5</h2>
+            <p>Dans quel cas le bloc de code après <code>else</code> sera-t-il exécuté ?</p>
+            <pre>if score >= 90:
+    print("A")
+elif score >= 80:
+    print("B")
+else:
+    print("C")</pre>
+            <div class="options">
+                <label class="option-label">
+                    <input type="radio" name="q5" value="a">
+                    a) Quand score est exactement 80
+                </label>
+                <label class="option-label">
+                    <input type="radio" name="q5" value="b">
+                    b) Quand score est supérieur à 90
+                </label>
+                <label class="option-label">
+                    <input type="radio" name="q5" value="c">
+                    c) Quand score est inférieur à 80
+                </label>
+                <label class="option-label">
+                    <input type="radio" name="q5" value="d">
+                    d) Le bloc else ne s'exécute jamais
+                </label>
+            </div>
+        </div>
+        
+        <hr>
+        
+        <div class="question">
+            <h2>Question 6</h2>
+            <p>Que signifie l'expression <code>90 <= score <= 100</code> en Python ?</p>
+            <div class="options">
+                <label class="option-label">
+                    <input type="radio" name="q6" value="a">
+                    a) C'est une erreur de syntaxe
+                </label>
+                <label class="option-label">
+                    <input type="radio" name="q6" value="b">
+                    b) score est supérieur ou égal à 90 ET inférieur ou égal à 100
+                </label>
+                <label class="option-label">
+                    <input type="radio" name="q6" value="c">
+                    c) score est supérieur ou égal à 90 OU inférieur ou égal à 100
+                </label>
+                <label class="option-label">
+                    <input type="radio" name="q6" value="d">
+                    d) score est égal à 90 ou 100
+                </label>
+            </div>
+        </div>
+        
+        <hr>
+        
+        <div class="question">
+            <h2>Question 7</h2>
+            <p>Quel symbole est utilisé dans une instruction <code>match</code> pour correspondre à n'importe quelle valeur ?</p>
+            <div class="options">
+                <label class="option-label">
+                    <input type="radio" name="q7" value="a">
+                    a) <code>*</code>
+                </label>
+                <label class="option-label">
+                    <input type="radio" name="q7" value="b">
+                    b) <code>?</code>
+                </label>
+                <label class="option-label">
+                    <input type="radio" name="q7" value="c">
+                    c) <code>_</code>
+                </label>
+                <label class="option-label">
+                    <input type="radio" name="q7" value="d">
+                    d) <code>default</code>
+                </label>
+            </div>
+        </div>
+        
+        <hr>
+        
+        <div class="question">
+            <h2>Question 8</h2>
+            <p>Laquelle de ces valeurs est considérée comme <code>False</code> en Python ?</p>
+            <div class="options">
+                <label class="option-label">
+                    <input type="radio" name="q8" value="a">
+                    a) <code>1</code>
+                </label>
+                <label class="option-label">
+                    <input type="radio" name="q8" value="b">
+                    b) <code>"False"</code>
+                </label>
+                <label class="option-label">
+                    <input type="radio" name="q8" value="c">
+                    c) <code>[]</code>
+                </label>
+                <label class="option-label">
+                    <input type="radio" name="q8" value="d">
+                    d) <code>" "</code>
+                </label>
+            </div>
+        </div>
+        
+        <hr>
+        
+        <div class="question">
+            <h2>Question 9</h2>
+            <p>Quelle est la version la plus "pythonique" pour une fonction qui vérifie si un nombre est pair ?</p>
+            <div class="options">
+                <label class="option-label">
+                    <input type="radio" name="q9" value="a">
+                    a) <pre>def is_even(n):
+    if n % 2 == 0:
+        return True
+    else:
+        return False</pre>
+                </label>
+                <label class="option-label">
+                    <input type="radio" name="q9" value="b">
+                    b) <pre>def is_even(n):
+    return n % 2 == 0</pre>
+                </label>
+                <label class="option-label">
+                    <input type="radio" name="q9" value="c">
+                    c) <pre>def is_even(n):
+    return True if n % 2 == 0 else False</pre>
+                </label>
+                <label class="option-label">
+                    <input type="radio" name="q9" value="d">
+                    d) <pre>def is_even(n):
+    result = n % 2
+    if result == 0:
+        return True</pre>
+                </label>
+            </div>
+        </div>
+        
+        <hr>
+        
+        <div class="question">
+            <h2>Question 10</h2>
+            <p>Comment utilise-t-on plusieurs valeurs dans un <code>case</code> avec <code>match</code> ?</p>
+            <div class="options">
+                <label class="option-label">
+                    <input type="radio" name="q10" value="a">
+                    a) <code>case "Harry" or "Hermione" or "Ron":</code>
+                </label>
+                <label class="option-label">
+                    <input type="radio" name="q10" value="b">
+                    b) <code>case ["Harry", "Hermione", "Ron"]:</code>
+                </label>
+                <label class="option-label">
+                    <input type="radio" name="q10" value="c">
+                    c) <code>case "Harry" | "Hermione" | "Ron":</code>
+                </label>
+                <label class="option-label">
+                    <input type="radio" name="q10" value="d">
+                    d) <code>case "Harry", "Hermione", "Ron":</code>
+                </label>
+            </div>
+        </div>
+    </form>
+
+    <script>
+        // Gestion de la sélection des réponses
+        document.querySelectorAll('input[type="radio"]').forEach(radio => {
+            radio.addEventListener('change', function() {
+                // Retirer la classe selected de toutes les options de cette question
+                const questionName = this.name;
+                document.querySelectorAll(`input[name="${questionName}"]`).forEach(r => {
+                    r.parentElement.classList.remove('selected');
+                });
+                
+                // Ajouter la classe selected à l'option choisie
+                this.parentElement.classList.add('selected');
+                
+                // Mettre à jour la progression
+                updateProgress();
+            });
+        });
+
+        // Mettre à jour la barre de progression
+        function updateProgress() {
+            const totalQuestions = 10;
+            const answeredQuestions = document.querySelectorAll('input[type="radio"]:checked').length;
+            const percentage = (answeredQuestions / totalQuestions) * 100;
+            
+            const progressBar = document.getElementById('progressBar');
+            progressBar.style.width = percentage + '%';
+            progressBar.textContent = Math.round(percentage) + '%';
+        }
+
+        // Réinitialiser le quiz
+        function resetQuiz() {
+            if (confirm('Êtes-vous sûr de vouloir réinitialiser toutes vos réponses ?')) {
+                document.getElementById('quizForm').reset();
+                document.querySelectorAll('.option-label').forEach(label => {
+                    label.classList.remove('selected');
+                });
+                updateProgress();
+            }
+        }
+
+        // Définir la date du jour par défaut
+        window.addEventListener('load', function() {
+            const today = new Date().toISOString().split('T')[0];
+            document.querySelector('input[type="date"]').value = today;
+        });
+    </script>
+</body>
+</html>

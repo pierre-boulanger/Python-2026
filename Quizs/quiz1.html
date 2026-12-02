@@ -1,0 +1,503 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quiz Module 1 - Introduction à Python</title>
+    <style>
+        @media print {
+            body {
+                margin: 0;
+                padding: 20px;
+            }
+            .no-print {
+                display: none;
+            }
+            .selected {
+                background-color: #e3e3e3 !important;
+                print-color-adjust: exact;
+                -webkit-print-color-adjust: exact;
+            }
+        }
+        
+        body {
+            font-family: Arial, sans-serif;
+            line-height: 1.6;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+            color: #333;
+        }
+        
+        h1 {
+            color: #2c3e50;
+            border-bottom: 3px solid #3498db;
+            padding-bottom: 10px;
+            margin-bottom: 30px;
+        }
+        
+        h2 {
+            color: #34495e;
+            margin-top: 30px;
+            margin-bottom: 15px;
+        }
+        
+        .instructions {
+            background-color: #ecf0f1;
+            padding: 15px;
+            border-radius: 5px;
+            margin-bottom: 30px;
+            font-style: italic;
+        }
+        
+        .question {
+            margin-bottom: 25px;
+            page-break-inside: avoid;
+        }
+        
+        .options {
+            margin-left: 20px;
+            line-height: 2;
+        }
+        
+        .option-label {
+            display: block;
+            margin-bottom: 8px;
+            padding: 10px;
+            border: 2px solid #e0e0e0;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            user-select: none;
+        }
+        
+        .option-label:hover {
+            background-color: #f8f9fa;
+            border-color: #3498db;
+        }
+        
+        .option-label.selected {
+            background-color: #e3f2fd;
+            border-color: #2196f3;
+            font-weight: bold;
+        }
+        
+        input[type="radio"] {
+            display: none;
+        }
+        
+        pre {
+            background-color: #f4f4f4;
+            padding: 10px;
+            border-radius: 5px;
+            overflow-x: auto;
+            margin: 10px 0;
+        }
+        
+        code {
+            background-color: #f4f4f4;
+            padding: 2px 4px;
+            border-radius: 3px;
+            font-family: 'Courier New', monospace;
+        }
+        
+        .student-info {
+            border: 1px solid #ddd;
+            padding: 20px;
+            margin-bottom: 30px;
+            border-radius: 5px;
+        }
+        
+        .student-info input {
+            border: none;
+            border-bottom: 1px solid #666;
+            padding: 5px;
+            font-size: 16px;
+            width: 300px;
+        }
+        
+        .student-info p {
+            margin: 10px 0;
+        }
+        
+        .button-container {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+        
+        .button {
+            background-color: #3498db;
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+        
+        .button:hover {
+            background-color: #2980b9;
+        }
+        
+        .reset-button {
+            background-color: #e74c3c;
+        }
+        
+        .reset-button:hover {
+            background-color: #c0392b;
+        }
+        
+        hr {
+            margin: 20px 0;
+            border: none;
+            border-top: 1px solid #ddd;
+        }
+        
+        .progress {
+            background-color: #f0f0f0;
+            border-radius: 10px;
+            height: 20px;
+            margin-bottom: 20px;
+            overflow: hidden;
+        }
+        
+        .progress-bar {
+            background-color: #3498db;
+            height: 100%;
+            width: 0%;
+            transition: width 0.3s ease;
+            text-align: center;
+            line-height: 20px;
+            color: white;
+            font-size: 12px;
+        }
+    </style>
+</head>
+<body>
+    <div class="button-container no-print">
+        <button class="button" onclick="window.print()">Imprimer / Sauvegarder en PDF</button>
+        <button class="button reset-button" onclick="resetQuiz()">Réinitialiser</button>
+    </div>
+    
+    <h1>Quiz Module 1 - Introduction à Python et Calculs de Base</h1>
+    
+    <div class="student-info">
+        <p><strong>Nom :</strong> <input type="text" placeholder="Entrez votre nom"></p>
+        <p><strong>Date :</strong> <input type="date"></p>
+    </div>
+    
+    <div class="progress no-print">
+        <div class="progress-bar" id="progressBar">0%</div>
+    </div>
+    
+    <div class="instructions">
+        <strong>Instructions :</strong> Pour chaque question, cliquez sur la réponse de votre choix. Votre sélection sera mise en évidence. Vous pouvez changer votre réponse à tout moment.
+    </div>
+    
+    <form id="quizForm">
+        <div class="question">
+            <h2>Question 1</h2>
+            <p>Quelle fonction Python permet d'afficher du texte à l'écran ?</p>
+            <div class="options">
+                <label class="option-label">
+                    <input type="radio" name="q1" value="a">
+                    a) <code>display()</code>
+                </label>
+                <label class="option-label">
+                    <input type="radio" name="q1" value="b">
+                    b) <code>show()</code>
+                </label>
+                <label class="option-label">
+                    <input type="radio" name="q1" value="c">
+                    c) <code>print()</code>
+                </label>
+                <label class="option-label">
+                    <input type="radio" name="q1" value="d">
+                    d) <code>output()</code>
+                </label>
+            </div>
+        </div>
+        
+        <hr>
+        
+        <div class="question">
+            <h2>Question 2</h2>
+            <p>Quel type de données retourne toujours la fonction <code>input()</code> en Python ?</p>
+            <div class="options">
+                <label class="option-label">
+                    <input type="radio" name="q2" value="a">
+                    a) Un entier (int)
+                </label>
+                <label class="option-label">
+                    <input type="radio" name="q2" value="b">
+                    b) Une chaîne de caractères (str)
+                </label>
+                <label class="option-label">
+                    <input type="radio" name="q2" value="c">
+                    c) Un nombre décimal (float)
+                </label>
+                <label class="option-label">
+                    <input type="radio" name="q2" value="d">
+                    d) Cela dépend de ce que l'utilisateur entre
+                </label>
+            </div>
+        </div>
+        
+        <hr>
+        
+        <div class="question">
+            <h2>Question 3</h2>
+            <p>Comment convertir la chaîne "42" en nombre entier en Python ?</p>
+            <div class="options">
+                <label class="option-label">
+                    <input type="radio" name="q3" value="a">
+                    a) <code>str("42")</code>
+                </label>
+                <label class="option-label">
+                    <input type="radio" name="q3" value="b">
+                    b) <code>float("42")</code>
+                </label>
+                <label class="option-label">
+                    <input type="radio" name="q3" value="c">
+                    c) <code>int("42")</code>
+                </label>
+                <label class="option-label">
+                    <input type="radio" name="q3" value="d">
+                    d) <code>convert("42")</code>
+                </label>
+            </div>
+        </div>
+        
+        <hr>
+        
+        <div class="question">
+            <h2>Question 4</h2>
+            <p>Que fait le code suivant : <code>name = input("Votre nom? ").strip().title()</code> ?</p>
+            <div class="options">
+                <label class="option-label">
+                    <input type="radio" name="q4" value="a">
+                    a) Il demande le nom et le convertit en majuscules
+                </label>
+                <label class="option-label">
+                    <input type="radio" name="q4" value="b">
+                    b) Il demande le nom, supprime les espaces aux extrémités et met la première lettre de chaque mot en majuscule
+                </label>
+                <label class="option-label">
+                    <input type="radio" name="q4" value="c">
+                    c) Il demande le nom et le met entièrement en minuscules
+                </label>
+                <label class="option-label">
+                    <input type="radio" name="q4" value="d">
+                    d) Il génère une erreur car on ne peut pas chaîner les méthodes
+                </label>
+            </div>
+        </div>
+        
+        <hr>
+        
+        <div class="question">
+            <h2>Question 5</h2>
+            <p>Quelle est la sortie du code suivant si l'utilisateur entre 3 puis 4 ?</p>
+            <pre>
+x = input("Valeur de x? ")
+y = input("Valeur de y? ")
+print(x + y)</pre>
+            <div class="options">
+                <label class="option-label">
+                    <input type="radio" name="q5" value="a">
+                    a) 7
+                </label>
+                <label class="option-label">
+                    <input type="radio" name="q5" value="b">
+                    b) 34
+                </label>
+                <label class="option-label">
+                    <input type="radio" name="q5" value="c">
+                    c) "34"
+                </label>
+                <label class="option-label">
+                    <input type="radio" name="q5" value="d">
+                    d) Une erreur
+                </label>
+            </div>
+        </div>
+        
+        <hr>
+        
+        <div class="question">
+            <h2>Question 6</h2>
+            <p>Comment définir une fonction qui retourne le carré d'un nombre ?</p>
+            <div class="options">
+                <label class="option-label">
+                    <input type="radio" name="q6" value="a">
+                    a) <pre>def square(n):
+    return n * n</pre>
+                </label>
+                <label class="option-label">
+                    <input type="radio" name="q6" value="b">
+                    b) <pre>function square(n):
+    return n * n</pre>
+                </label>
+                <label class="option-label">
+                    <input type="radio" name="q6" value="c">
+                    c) <pre>def square(n):
+    print(n * n)</pre>
+                </label>
+                <label class="option-label">
+                    <input type="radio" name="q6" value="d">
+                    d) <pre>def square(n)
+    return n * n</pre>
+                </label>
+            </div>
+        </div>
+        
+        <hr>
+        
+        <div class="question">
+            <h2>Question 7</h2>
+            <p>Quelle est la bonne syntaxe pour une f-string en Python ?</p>
+            <div class="options">
+                <label class="option-label">
+                    <input type="radio" name="q7" value="a">
+                    a) <code>print("Bonjour {name}")</code>
+                </label>
+                <label class="option-label">
+                    <input type="radio" name="q7" value="b">
+                    b) <code>print(f"Bonjour {name}")</code>
+                </label>
+                <label class="option-label">
+                    <input type="radio" name="q7" value="c">
+                    c) <code>print("Bonjour %s" % name)</code>
+                </label>
+                <label class="option-label">
+                    <input type="radio" name="q7" value="d">
+                    d) <code>print("Bonjour" + {name})</code>
+                </label>
+            </div>
+        </div>
+        
+        <hr>
+        
+        <div class="question">
+            <h2>Question 8</h2>
+            <p>Si vous avez le code <code>z = round(3.14159, 2)</code>, quelle sera la valeur de z ?</p>
+            <div class="options">
+                <label class="option-label">
+                    <input type="radio" name="q8" value="a">
+                    a) 3
+                </label>
+                <label class="option-label">
+                    <input type="radio" name="q8" value="b">
+                    b) 3.1
+                </label>
+                <label class="option-label">
+                    <input type="radio" name="q8" value="c">
+                    c) 3.14
+                </label>
+                <label class="option-label">
+                    <input type="radio" name="q8" value="d">
+                    d) 3.142
+                </label>
+            </div>
+        </div>
+        
+        <hr>
+        
+        <div class="question">
+            <h2>Question 9</h2>
+            <p>Que signifie le symbole <code>#</code> au début d'une ligne en Python ?</p>
+            <div class="options">
+                <label class="option-label">
+                    <input type="radio" name="q9" value="a">
+                    a) C'est une erreur de syntaxe
+                </label>
+                <label class="option-label">
+                    <input type="radio" name="q9" value="b">
+                    b) C'est un commentaire qui ne sera pas exécuté
+                </label>
+                <label class="option-label">
+                    <input type="radio" name="q9" value="c">
+                    c) C'est une directive spéciale pour l'interpréteur
+                </label>
+                <label class="option-label">
+                    <input type="radio" name="q9" value="d">
+                    d) C'est pour définir une variable
+                </label>
+            </div>
+        </div>
+        
+        <hr>
+        
+        <div class="question">
+            <h2>Question 10</h2>
+            <p>Comment afficher le nombre 1000000 avec des séparateurs de milliers en utilisant une f-string ?</p>
+            <div class="options">
+                <label class="option-label">
+                    <input type="radio" name="q10" value="a">
+                    a) <code>print(f"{1000000}")</code>
+                </label>
+                <label class="option-label">
+                    <input type="radio" name="q10" value="b">
+                    b) <code>print(f"{1000000,}")</code>
+                </label>
+                <label class="option-label">
+                    <input type="radio" name="q10" value="c">
+                    c) <code>print(f"{1000000:,}")</code>
+                </label>
+                <label class="option-label">
+                    <input type="radio" name="q10" value="d">
+                    d) <code>print(f"{1000000:.3f}")</code>
+                </label>
+            </div>
+        </div>
+    </form>
+
+    <script>
+        // Gestion de la sélection des réponses
+        document.querySelectorAll('input[type="radio"]').forEach(radio => {
+            radio.addEventListener('change', function() {
+                // Retirer la classe selected de toutes les options de cette question
+                const questionName = this.name;
+                document.querySelectorAll(`input[name="${questionName}"]`).forEach(r => {
+                    r.parentElement.classList.remove('selected');
+                });
+                
+                // Ajouter la classe selected à l'option choisie
+                this.parentElement.classList.add('selected');
+                
+                // Mettre à jour la progression
+                updateProgress();
+            });
+        });
+
+        // Mettre à jour la barre de progression
+        function updateProgress() {
+            const totalQuestions = 10;
+            const answeredQuestions = document.querySelectorAll('input[type="radio"]:checked').length;
+            const percentage = (answeredQuestions / totalQuestions) * 100;
+            
+            const progressBar = document.getElementById('progressBar');
+            progressBar.style.width = percentage + '%';
+            progressBar.textContent = Math.round(percentage) + '%';
+        }
+
+        // Réinitialiser le quiz
+        function resetQuiz() {
+            if (confirm('Êtes-vous sûr de vouloir réinitialiser toutes vos réponses ?')) {
+                document.getElementById('quizForm').reset();
+                document.querySelectorAll('.option-label').forEach(label => {
+                    label.classList.remove('selected');
+                });
+                updateProgress();
+            }
+        }
+
+        // Définir la date du jour par défaut
+        window.addEventListener('load', function() {
+            const today = new Date().toISOString().split('T')[0];
+            document.querySelector('input[type="date"]').value = today;
+        });
+    </script>
+</body>
+</html>

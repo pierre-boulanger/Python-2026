@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quiz Module 2 - Corrigé</title>
+    <style>
+        @media print {
+            body {
+                margin: 0;
+                padding: 20px;
+            }
+            .no-print {
+                display: none;
+            }
+            .correct {
+                background-color: #d4edda !important;
+                print-color-adjust: exact;
+                -webkit-print-color-adjust: exact;
+            }
+        }
+        
+        body {
+            font-family: Arial, sans-serif;
+            line-height: 1.6;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+            color: #333;
+        }
+        
+        h1 {
+            color: #2c3e50;
+            border-bottom: 3px solid #e74c3c;
+            padding-bottom: 10px;
+            margin-bottom: 30px;
+        }
+        
+        h2 {
+            color: #34495e;
+            margin-top: 30px;
+            margin-bottom: 15px;
+        }
+        
+        .header-info {
+            background-color: #ffe3e3;
+            padding: 15px;
+            border-radius: 5px;
+            margin-bottom: 30px;
+            text-align: center;
+            font-weight: bold;
+            font-size: 18px;
+            color: #c0392b;
+        }
+        
+        .question {
+            margin-bottom: 25px;
+            page-break-inside: avoid;
+        }
+        
+        .options {
+            margin-left: 20px;
+            line-height: 2;
+        }
+        
+        .option-label {
+            display: block;
+            margin-bottom: 8px;
+            padding: 10px;
+            border: 2px solid #e0e0e0;
+            border-radius: 5px;
+        }
+        
+        .option-label.correct {
+            background-color: #ffe3e3;
+            border-color: #e74c3c;
+            font-weight: bold;
+            position: relative;
+        }
+        
+        .option-label.correct::after {
+            content: "✓";
+            position: absolute;
+            right: 15px;
+            color: #e74c3c;
+            font-size: 20px;
+        }
+        
+        pre {
+            background-color: #f4f4f4;
+            padding: 10px;
+            border-radius: 5px;
+            overflow-x: auto;
+            margin: 10px 0;
+            white-space: pre-wrap;
+        }
+        
+        code {
+            background-color: #f4f4f4;
+            padding: 2px 4px;
+            border-radius: 3px;
+            font-family: 'Courier New', monospace;
+        }
+        
+        .print-button {
+            background-color: #e74c3c;
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+            margin-bottom: 20px;
+        }
+        
+        .print-button:hover {
+            background-color: #c0392b;
+        }
+        
+        hr {
+            margin: 20px 0;
+            border: none;
+            border-top: 1px solid #ddd;
+        }
+        
+        .explanation {
+            background-color: #f8f9fa;
+            padding: 10px;
+            margin-top: 10px;
+            border-left: 4px solid #e74c3c;
+            font-style: italic;
+            color: #666;
+        }
+        
+        .summary {
+            background-color: #f0f0f0;
+            padding: 20px;
+            border-radius: 5px;
+            margin-top: 30px;
+        }
+        
+        .summary h3 {
+            margin-top: 0;
+            color: #2c3e50;
+        }
+    </style>
+</head>
+<body>
+    <button class="print-button no-print" onclick="window.print()">Imprimer / Sauvegarder en PDF</button>
+    
+    <h1>Quiz Module 2 - Les Conditionnelles en Python</h1>
+    
+    <div class="header-info">
+        CORRIGÉ - Version Enseignant
+    </div>
+    
+    <div class="question">
+        <h2>Question 1</h2>
+        <p>Quelle est la différence entre <code>=</code> et <code>==</code> en Python ?</p>
+        <div class="options">
+            <div class="option-label">a) Il n'y a pas de différence, les deux sont interchangeables</div>
+            <div class="option-label correct">b) <code>=</code> est pour l'assignation, <code>==</code> est pour la comparaison</div>
+            <div class="option-label">c) <code>==</code> est pour l'assignation, <code>=</code> est pour la comparaison</div>
+            <div class="option-label">d) <code>=</code> est une erreur de syntaxe en Python</div>
+        </div>
+        <div class="explanation">Un seul signe égal (<code>=</code>) assigne une valeur à une variable, tandis que le double signe égal (<code>==</code>) compare deux valeurs.</div>
+    </div>
+    
+    <hr>
+    
+    <div class="question">
+        <h2>Question 2</h2>
+        <p>Que retourne l'expression <code>5 % 2</code> en Python ?</p>
+        <div class="options">
+            <div class="option-label">a) 2.5</div>
+            <div class="option-label">b) 2</div>
+            <div class="option-label correct">c) 1</div>
+            <div class="option-label">d) 0</div>
+        </div>
+        <div class="explanation">L'opérateur modulo <code>%</code> retourne le reste de la division. 5 divisé par 2 donne 2 avec un reste de 1.</div>
+    </div>
+    
+    <hr>
+    
+    <div class="question">
+        <h2>Question 3</h2>
+        <p>Quel est le problème avec ce code ?</p>
+        <pre>if x < y:
+    print("x est inférieur à y")
+if x > y:
+    print("x est supérieur à y")
+if x == y:
+    print("x est égal à y")</pre>
+        <div class="options">
+            <div class="option-label">a) Il y a une erreur de syntaxe</div>
+            <div class="option-label correct">b) Le code évalue toutes les conditions même si la première est vraie</div>
+            <div class="option-label">c) Les variables x et y ne sont pas définies</div>
+            <div class="option-label">d) Il manque des deux-points après chaque condition</div>
+        </div>
+        <div class="explanation">Utiliser plusieurs <code>if</code> séparés force Python à évaluer toutes les conditions. L'utilisation d'<code>elif</code> serait plus efficace.</div>
+    </div>
+    
+    <hr>
+    
+    <div class="question">
+        <h2>Question 4</h2>
+        <p>Quelle expression est équivalente à <code>if x != y:</code> ?</p>
+        <div class="options">
+            <div class="option-label">a) <code>if x < y or x > y:</code></div>
+            <div class="option-label">b) <code>if not x == y:</code></div>
+            <div class="option-label correct">c) Les deux options a) et b) sont correctes</div>
+            <div class="option-label">d) <code>if x is not y:</code></div>
+        </div>
+        <div class="explanation">Les deux expressions a) et b) sont logiquement équivalentes à <code>x != y</code>. L'option d) teste l'identité des objets, pas leur valeur.</div>
+    </div>
+    
+    <hr>
+    
+    <div class="question">
+        <h2>Question 5</h2>
+        <p>Dans quel cas le bloc de code après <code>else</code> sera-t-il exécuté ?</p>
+        <pre>if score >= 90:
+    print("A")
+elif score >= 80:
+    print("B")
+else:
+    print("C")</pre>
+        <div class="options">
+            <div class="option-label">a) Quand score est exactement 80</div>
+            <div class="option-label">b) Quand score est supérieur à 90</div>
+            <div class="option-label correct">c) Quand score est inférieur à 80</div>
+            <div class="option-label">d) Le bloc else ne s'exécute jamais</div>
+        </div>
+        <div class="explanation">Le bloc <code>else</code> s'exécute quand aucune des conditions précédentes n'est vraie, donc quand score < 80.</div>
+    </div>
+    
+    <hr>
+    
+    <div class="question">
+        <h2>Question 6</h2>
+        <p>Que signifie l'expression <code>90 <= score <= 100</code> en Python ?</p>
+        <div class="options">
+            <div class="option-label">a) C'est une erreur de syntaxe</div>
+            <div class="option-label correct">b) score est supérieur ou égal à 90 ET inférieur ou égal à 100</div>
+            <div class="option-label">c) score est supérieur ou égal à 90 OU inférieur ou égal à 100</div>
+            <div class="option-label">d) score est égal à 90 ou 100</div>
+        </div>
+        <div class="explanation">Python permet le chaînage des opérateurs. Cette expression vérifie que score est dans l'intervalle [90, 100].</div>
+    </div>
+    
+    <hr>
+    
+    <div class="question">
+        <h2>Question 7</h2>
+        <p>Quel symbole est utilisé dans une instruction <code>match</code> pour correspondre à n'importe quelle valeur ?</p>
+        <div class="options">
+            <div class="option-label">a) <code>*</code></div>
+            <div class="option-label">b) <code>?</code></div>
+            <div class="option-label correct">c) <code>_</code></div>
+            <div class="option-label">d) <code>default</code></div>
+        </div>
+        <div class="explanation">Le symbole underscore <code>_</code> est utilisé comme cas par défaut dans les instructions <code>match</code>, équivalent à <code>else</code>.</div>
+    </div>
+    
+    <hr>
+    
+    <div class="question">
+        <h2>Question 8</h2>
+        <p>Laquelle de ces valeurs est considérée comme <code>False</code> en Python ?</p>
+        <div class="options">
+            <div class="option-label">a) <code>1</code></div>
+            <div class="option-label">b) <code>"False"</code></div>
+            <div class="option-label correct">c) <code>[]</code></div>
+            <div class="option-label">d) <code>" "</code></div>
+        </div>
+        <div class="explanation">Une liste vide <code>[]</code> est considérée comme <code>False</code>. Les autres options sont toutes <code>True</code> (nombres non-zéro et chaînes non-vides).</div>
+    </div>
+    
+    <hr>
+    
+    <div class="question">
+        <h2>Question 9</h2>
+        <p>Quelle est la version la plus "pythonique" pour une fonction qui vérifie si un nombre est pair ?</p>
+        <div class="options">
+            <div class="option-label">a) <pre>def is_even(n):
+    if n % 2 == 0:
+        return True
+    else:
+        return False</pre></div>
+            <div class="option-label correct">b) <pre>def is_even(n):
+    return n % 2 == 0</pre></div>
+            <div class="option-label">c) <pre>def is_even(n):
+    return True if n % 2 == 0 else False</pre></div>
+            <div class="option-label">d) <pre>def is_even(n):
+    result = n % 2
+    if result == 0:
+        return True</pre></div>
+        </div>
+        <div class="explanation">La version b) est la plus concise et pythonique. L'expression <code>n % 2 == 0</code> retourne directement un booléen.</div>
+    </div>
+    
+    <hr>
+    
+    <div class="question">
+        <h2>Question 10</h2>
+        <p>Comment utilise-t-on plusieurs valeurs dans un <code>case</code> avec <code>match</code> ?</p>
+        <div class="options">
+            <div class="option-label">a) <code>case "Harry" or "Hermione" or "Ron":</code></div>
+            <div class="option-label">b) <code>case ["Harry", "Hermione", "Ron"]:</code></div>
+            <div class="option-label correct">c) <code>case "Harry" | "Hermione" | "Ron":</code></div>
+            <div class="option-label">d) <code>case "Harry", "Hermione", "Ron":</code></div>
+        </div>
+        <div class="explanation">La barre verticale unique <code>|</code> est utilisée dans les instructions <code>match</code> pour séparer plusieurs valeurs possibles.</div>
+    </div>
+    
+    <div class="summary">
+        <h3>Résumé des réponses correctes</h3>
+        <p><strong>1.</strong> b) <code>=</code> assignation, <code>==</code> comparaison &nbsp;&nbsp;
+        <strong>2.</strong> c) 1 &nbsp;&nbsp;
+        <strong>3.</strong> b) Évalue toutes les conditions &nbsp;&nbsp;
+        <strong>4.</strong> c) Les deux options correctes &nbsp;&nbsp;
+        <strong>5.</strong> c) score < 80</p>
+        <p><strong>6.</strong> b) 90 ≤ score ≤ 100 &nbsp;&nbsp;
+        <strong>7.</strong> c) <code>_</code> &nbsp;&nbsp;
+        <strong>8.</strong> c) <code>[]</code> &nbsp;&nbsp;
+        <strong>9.</strong> b) Version la plus concise &nbsp;&nbsp;
+        <strong>10.</strong> c) <code>|</code></p>
+    </div>
+</body>
+</html>

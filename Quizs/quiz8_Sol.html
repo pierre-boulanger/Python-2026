@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quiz Module 8 - Corrigé</title>
+    <style>
+        @media print {
+            body {
+                margin: 0;
+                padding: 20px;
+            }
+            .no-print {
+                display: none;
+            }
+            .correct {
+                background-color: #d4edda !important;
+                print-color-adjust: exact;
+                -webkit-print-color-adjust: exact;
+            }
+        }
+        
+        body {
+            font-family: Arial, sans-serif;
+            line-height: 1.6;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+            color: #333;
+        }
+        
+        h1 {
+            color: #2c3e50;
+            border-bottom: 3px solid #27ae60;
+            padding-bottom: 10px;
+            margin-bottom: 30px;
+        }
+        
+        h2 {
+            color: #34495e;
+            margin-top: 30px;
+            margin-bottom: 15px;
+        }
+        
+        .header-info {
+            background-color: #e8f8f5;
+            padding: 15px;
+            border-radius: 5px;
+            margin-bottom: 30px;
+            text-align: center;
+            font-weight: bold;
+            font-size: 18px;
+            color: #229954;
+        }
+        
+        .question {
+            margin-bottom: 25px;
+            page-break-inside: avoid;
+        }
+        
+        .code-block {
+            background-color: #f4f4f4;
+            padding: 10px;
+            border-radius: 5px;
+            font-family: 'Courier New', monospace;
+            margin: 10px 0;
+            overflow-x: auto;
+        }
+        
+        .options {
+            margin-left: 20px;
+            line-height: 2;
+        }
+        
+        .option-label {
+            display: block;
+            margin-bottom: 8px;
+            padding: 10px;
+            border: 2px solid #e0e0e0;
+            border-radius: 5px;
+        }
+        
+        .option-label.correct {
+            background-color: #e8f8f5;
+            border-color: #27ae60;
+            font-weight: bold;
+            position: relative;
+        }
+        
+        .option-label.correct::after {
+            content: "✓";
+            position: absolute;
+            right: 15px;
+            color: #27ae60;
+            font-size: 20px;
+        }
+        
+        pre {
+            background-color: #f4f4f4;
+            padding: 10px;
+            border-radius: 5px;
+            overflow-x: auto;
+            margin: 10px 0;
+            white-space: pre-wrap;
+        }
+        
+        code {
+            background-color: #f4f4f4;
+            padding: 2px 4px;
+            border-radius: 3px;
+            font-family: 'Courier New', monospace;
+        }
+        
+        .print-button {
+            background-color: #27ae60;
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+            margin-bottom: 20px;
+        }
+        
+        .print-button:hover {
+            background-color: #229954;
+        }
+        
+        hr {
+            margin: 20px 0;
+            border: none;
+            border-top: 1px solid #ddd;
+        }
+        
+        .explanation {
+            background-color: #f8f9fa;
+            padding: 10px;
+            margin-top: 10px;
+            border-left: 4px solid #27ae60;
+            font-style: italic;
+            color: #666;
+        }
+        
+        .summary {
+            background-color: #f0f0f0;
+            padding: 20px;
+            border-radius: 5px;
+            margin-top: 30px;
+        }
+        
+        .summary h3 {
+            margin-top: 0;
+            color: #2c3e50;
+        }
+    </style>
+</head>
+<body>
+    <button class="print-button no-print" onclick="window.print()">Imprimer / Sauvegarder en PDF</button>
+    
+    <h1>Quiz Module 8 - Expressions Régulières en Python</h1>
+    
+    <div class="header-info">
+        CORRIGÉ - Version Enseignant
+    </div>
+    
+    <div class="question">
+        <h2>Question 1</h2>
+        <p>Que signifie le métacaractère <code>.</code> dans une expression régulière ?</p>
+        <div class="options">
+            <div class="option-label">a) Un point littéral</div>
+            <div class="option-label correct">b) N'importe quel caractère sauf nouvelle ligne</div>
+            <div class="option-label">c) Un caractère d'espacement</div>
+            <div class="option-label">d) La fin d'une phrase</div>
+        </div>
+        <div class="explanation">Le métacaractère <code>.</code> correspond à n'importe quel caractère unique, à l'exception du caractère de nouvelle ligne <code>\n</code>. C'est l'un des métacaractères les plus utilisés en regex.</div>
+    </div>
+    
+    <hr>
+    
+    <div class="question">
+        <h2>Question 2</h2>
+        <p>Comment échapper un point pour qu'il soit traité comme un caractère littéral ?</p>
+        <div class="options">
+            <div class="option-label">a) <code>.</code></div>
+            <div class="option-label">b) <code>\.</code></div>
+            <div class="option-label">c) <code>[.]</code></div>
+            <div class="option-label correct">d) <code>\.</code> ou <code>[.]</code></div>
+        </div>
+        <div class="explanation">Pour traiter un point comme caractère littéral, on peut soit l'échapper avec un backslash <code>\.</code>, soit l'utiliser dans une classe de caractères <code>[.]</code>. Les deux méthodes sont correctes.</div>
+    </div>
+    
+    <hr>
+    
+    <div class="question">
+        <h2>Question 3</h2>
+        <p>Que fait le quantificateur <code>+</code> dans une expression régulière ?</p>
+        <div class="options">
+            <div class="option-label">a) 0 ou plus de répétitions</div>
+            <div class="option-label correct">b) 1 ou plus de répétitions</div>
+            <div class="option-label">c) 0 ou 1 répétition</div>
+            <div class="option-label">d) Exactement 1 répétition</div>
+        </div>
+        <div class="explanation">Le quantificateur <code>+</code> signifie "une ou plusieurs occurrences" de l'élément qui le précède. C'est différent de <code>*</code> (zéro ou plus) et <code>?</code> (zéro ou une).</div>
+    </div>
+    
+    <hr>
+    
+    <div class="question">
+        <h2>Question 4</h2>
+        <p>Quel motif regex correspond à <strong>exactement</strong> 3 chiffres consécutifs ?</p>
+        <div class="options">
+            <div class="option-label">a) <code>\d+</code></div>
+            <div class="option-label correct">b) <code>\d{3}</code></div>
+            <div class="option-label">c) <code>\d*</code></div>
+            <div class="option-label">d) <code>[0-9]{3}</code></div>
+        </div>
+        <div class="explanation">Le motif <code>\d{3}</code> correspond exactement à 3 chiffres. Bien que <code>[0-9]{3}</code> soit techniquement équivalent, <code>\d{3}</code> est la forme standard. <code>\d+</code> correspondrait à un ou plusieurs chiffres (pas exactement 3).</div>
+    </div>
+    
+    <hr>
+    
+    <div class="question">
+        <h2>Question 5</h2>
+        <p>Que signifie <code>^</code> et <code>$</code> dans une expression régulière ?</p>
+        <div class="options">
+            <div class="option-label">a) Début et fin de mot</div>
+            <div class="option-label correct">b) Début et fin de chaîne</div>
+            <div class="option-label">c) Négation et assertion</div>
+            <div class="option-label">d) Caractères spéciaux sans signification</div>
+        </div>
+        <div class="explanation">Les ancres <code>^</code> et <code>$</code> représentent respectivement le début et la fin de la chaîne de caractères. Elles permettent de s'assurer que le motif correspond à la chaîne entière et non à une sous-partie.</div>
+    </div>
+    
+    <hr>
+    
+    <div class="question">
+        <h2>Question 6</h2>
+        <p>Que fait la classe de caractères <code>[^abc]</code> ?</p>
+        <div class="options">
+            <div class="option-label">a) Correspond à a, b, ou c</div>
+            <div class="option-label correct">b) Correspond à tout caractère sauf a, b, ou c</div>
+            <div class="option-label">c) Correspond au début de a, b, ou c</div>
+            <div class="option-label">d) Correspond à la séquence exacte "abc"</div>
+        </div>
+        <div class="explanation">Le symbole <code>^</code> à l'intérieur d'une classe de caractères <code>[^...]</code> indique une négation. Cela signifie "n'importe quel caractère SAUF ceux listés".</div>
+    </div>
+    
+    <hr>
+    
+    <div class="question">
+        <h2>Question 7</h2>
+        <p>Quelle fonction utilise-t-on pour capturer des groupes dans un motif regex ?</p>
+        <div class="options">
+            <div class="option-label">a) <code>re.find()</code></div>
+            <div class="option-label correct">b) <code>re.search()</code></div>
+            <div class="option-label">c) <code>re.groups()</code></div>
+            <div class="option-label">d) <code>re.capture()</code></div>
+        </div>
+        <div class="explanation">La fonction <code>re.search()</code> retourne un objet Match qui contient les groupes capturés. On peut ensuite utiliser <code>.group(1)</code>, <code>.group(2)</code>, etc. pour accéder aux groupes ou <code>.groups()</code> pour obtenir tous les groupes.</div>
+    </div>
+    
+    <hr>
+    
+    <div class="question">
+        <h2>Question 8</h2>
+        <p>Quel est l'avantage d'utiliser des chaînes brutes (raw strings) avec les regex ?</p>
+        <div class="options">
+            <div class="option-label">a) Elles sont plus rapides à exécuter</div>
+            <div class="option-label correct">b) Elles évitent le double échappement des backslashes</div>
+            <div class="option-label">c) Elles permettent d'utiliser des caractères Unicode</div>
+            <div class="option-label">d) Elles sont obligatoires pour les expressions régulières</div>
+        </div>
+        <div class="explanation">Les chaînes brutes <code>r"..."</code> évitent d'avoir à doubler les backslashes. Par exemple, <code>r"\d+"</code> au lieu de <code>"\\d+"</code>. Cela rend les regex plus lisibles et moins sujettes aux erreurs.</div>
+    </div>
+    
+    <hr>
+    
+    <div class="question">
+        <h2>Question 9</h2>
+        <p>Dans le code suivant, que fait <code>matches.group(1)</code> ?</p>
+        <div class="code-block">
+matches = re.search(r"^(.+), (.+)$", "Dupont, Pierre")
+print(matches.group(1))
+        </div>
+        <div class="options">
+            <div class="option-label">a) Affiche "Dupont, Pierre"</div>
+            <div class="option-label correct">b) Affiche "Dupont"</div>
+            <div class="option-label">c) Affiche "Pierre"</div>
+            <div class="option-label">d) Génère une erreur</div>
+        </div>
+        <div class="explanation"><code>matches.group(1)</code> retourne le contenu du premier groupe de capture <code>(.+)</code>, qui correspond à "Dupont". Le deuxième groupe <code>(.+)</code> contiendrait "Pierre" et serait accessible via <code>matches.group(2)</code>.</div>
+    </div>
+    
+    <hr>
+    
+    <div class="question">
+        <h2>Question 10</h2>
+        <p>Quel motif regex valide une adresse email de base se terminant par ".ca" ?</p>
+        <div class="options">
+            <div class="option-label">a) <code>^.+@.+.ca$</code></div>
+            <div class="option-label correct">b) <code>^\\w+@\\w+\\.ca$</code></div>
+            <div class="option-label">c) <code>^[^@]+@[^@]+\\.ca$</code></div>
+            <div class="option-label">d) <code>r"^\\w+@\\w+\\.ca$"</code></div>
+        </div>
+        <div class="explanation">Le motif <code>^\\w+@\\w+\\.ca$</code> est le plus approprié : <code>\\w+</code> pour des caractères alphanumériques, <code>@</code> littéral, <code>\\w+</code> pour le domaine, et <code>\\.ca</code> pour l'extension (point échappé). Les options c) et d) sont techniquement correctes mais b) est la forme standard.</div>
+    </div>
+    
+    <div class="summary">
+        <h3>Résumé des réponses correctes</h3>
+        <p><strong>1.</strong> b) N'importe quel caractère &nbsp;&nbsp;
+        <strong>2.</strong> d) <code>\.</code> ou <code>[.]</code> &nbsp;&nbsp;
+        <strong>3.</strong> b) 1 ou plus &nbsp;&nbsp;
+        <strong>4.</strong> b) <code>\d{3}</code> &nbsp;&nbsp;
+        <strong>5.</strong> b) Début et fin de chaîne</p>
+        <p><strong>6.</strong> b) Tout sauf a, b, ou c &nbsp;&nbsp;
+        <strong>7.</strong> b) <code>re.search()</code> &nbsp;&nbsp;
+        <strong>8.</strong> b) Évite double échappement &nbsp;&nbsp;
+        <strong>9.</strong> b) Affiche "Dupont" &nbsp;&nbsp;
+        <strong>10.</strong> b) <code>^\\w+@\\w+\\.ca$</code></p>
+    </div>
+</body>
+</html>

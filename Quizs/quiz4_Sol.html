@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quiz Module 4 - Corrigé</title>
+    <style>
+        @media print {
+            body {
+                margin: 0;
+                padding: 20px;
+            }
+            .no-print {
+                display: none;
+            }
+            .correct {
+                background-color: #e8d4f0 !important;
+                print-color-adjust: exact;
+                -webkit-print-color-adjust: exact;
+            }
+        }
+        
+        body {
+            font-family: Arial, sans-serif;
+            line-height: 1.6;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+            color: #333;
+        }
+        
+        h1 {
+            color: #2c3e50;
+            border-bottom: 3px solid #9b59b6;
+            padding-bottom: 10px;
+            margin-bottom: 30px;
+        }
+        
+        h2 {
+            color: #34495e;
+            margin-top: 30px;
+            margin-bottom: 15px;
+        }
+        
+        .header-info {
+            background-color: #e8d4f0;
+            padding: 15px;
+            border-radius: 5px;
+            margin-bottom: 30px;
+            text-align: center;
+            font-weight: bold;
+            font-size: 18px;
+            color: #6c3483;
+        }
+        
+        .question {
+            margin-bottom: 25px;
+            page-break-inside: avoid;
+        }
+        
+        .options {
+            margin-left: 20px;
+            line-height: 2;
+        }
+        
+        .option-label {
+            display: block;
+            margin-bottom: 8px;
+            padding: 10px;
+            border: 2px solid #e0e0e0;
+            border-radius: 5px;
+        }
+        
+        .option-label.correct {
+            background-color: #e8d4f0;
+            border-color: #9b59b6;
+            font-weight: bold;
+            position: relative;
+        }
+        
+        .option-label.correct::after {
+            content: "✓";
+            position: absolute;
+            right: 15px;
+            color: #9b59b6;
+            font-size: 20px;
+        }
+        
+        pre {
+            background-color: #f4f4f4;
+            padding: 10px;
+            border-radius: 5px;
+            overflow-x: auto;
+            margin: 10px 0;
+            white-space: pre-wrap;
+        }
+        
+        code {
+            background-color: #f4f4f4;
+            padding: 2px 4px;
+            border-radius: 3px;
+            font-family: 'Courier New', monospace;
+        }
+        
+        .print-button {
+            background-color: #9b59b6;
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+            margin-bottom: 20px;
+        }
+        
+        .print-button:hover {
+            background-color: #8e44ad;
+        }
+        
+        hr {
+            margin: 20px 0;
+            border: none;
+            border-top: 1px solid #ddd;
+        }
+        
+        .explanation {
+            background-color: #f8f9fa;
+            padding: 10px;
+            margin-top: 10px;
+            border-left: 4px solid #9b59b6;
+            font-style: italic;
+            color: #666;
+        }
+        
+        .summary {
+            background-color: #f0f0f0;
+            padding: 20px;
+            border-radius: 5px;
+            margin-top: 30px;
+        }
+        
+        .summary h3 {
+            margin-top: 0;
+            color: #2c3e50;
+        }
+    </style>
+</head>
+<body>
+    <button class="print-button no-print" onclick="window.print()">Imprimer / Sauvegarder en PDF</button>
+    
+    <h1>Quiz Module 4 - Gestion des Exceptions en Python</h1>
+    
+    <div class="header-info">
+        CORRIGÉ - Version Enseignant
+    </div>
+    
+    <div class="question">
+        <h2>Question 1</h2>
+        <p>Quelle est la différence entre une erreur de syntaxe et une erreur d'exécution ?</p>
+        <div class="options">
+            <div class="option-label">a) Il n'y a pas de différence</div>
+            <div class="option-label correct">b) Les erreurs de syntaxe sont détectées avant l'exécution, les erreurs d'exécution pendant l'exécution</div>
+            <div class="option-label">c) Les erreurs d'exécution sont plus graves que les erreurs de syntaxe</div>
+            <div class="option-label">d) Les erreurs de syntaxe ne peuvent pas être corrigées</div>
+        </div>
+        <div class="explanation">Les erreurs de syntaxe sont détectées lors de l'analyse du code, empêchant son exécution. Les erreurs d'exécution surviennent pendant que le programme tourne.</div>
+    </div>
+    
+    <hr>
+    
+    <div class="question">
+        <h2>Question 2</h2>
+        <p>Quelle exception est levée si vous essayez de convertir la chaîne "chat" en entier avec <code>int("chat")</code> ?</p>
+        <div class="options">
+            <div class="option-label">a) <code>TypeError</code></div>
+            <div class="option-label">b) <code>SyntaxError</code></div>
+            <div class="option-label correct">c) <code>ValueError</code></div>
+            <div class="option-label">d) <code>ConversionError</code></div>
+        </div>
+        <div class="explanation"><code>ValueError</code> est levée quand une fonction reçoit un argument du bon type mais avec une valeur inappropriée, comme une chaîne non numérique pour <code>int()</code>.</div>
+    </div>
+    
+    <hr>
+    
+    <div class="question">
+        <h2>Question 3</h2>
+        <p>Dans quelle situation le bloc <code>else</code> d'une structure <code>try-except-else</code> est-il exécuté ?</p>
+        <div class="options">
+            <div class="option-label">a) Toujours après le bloc <code>try</code></div>
+            <div class="option-label">b) Uniquement si une exception est levée</div>
+            <div class="option-label correct">c) Uniquement si aucune exception n'est levée</div>
+            <div class="option-label">d) Jamais, c'est une erreur de syntaxe</div>
+        </div>
+        <div class="explanation">Le bloc <code>else</code> s'exécute seulement si le bloc <code>try</code> se termine sans lever d'exception. C'est utile pour le code qui doit s'exécuter uniquement en cas de succès.</div>
+    </div>
+    
+    <hr>
+    
+    <div class="question">
+        <h2>Question 4</h2>
+        <p>Que fait l'instruction <code>pass</code> dans un bloc <code>except</code> ?</p>
+        <div class="options">
+            <div class="option-label">a) Elle arrête complètement le programme</div>
+            <div class="option-label">b) Elle relance l'exception</div>
+            <div class="option-label correct">c) Elle ne fait rien et continue l'exécution</div>
+            <div class="option-label">d) Elle affiche un message d'erreur</div>
+        </div>
+        <div class="explanation"><code>pass</code> est une instruction vide qui permet d'ignorer silencieusement une exception et de continuer l'exécution du programme.</div>
+    </div>
+    
+    <hr>
+    
+    <div class="question">
+        <h2>Question 5</h2>
+        <p>Quel est le problème avec ce code ?</p>
+        <pre>try:
+    x = int(input("Nombre : "))
+except:
+    print("Erreur")</pre>
+        <div class="options">
+            <div class="option-label">a) Il n'y a pas de problème</div>
+            <div class="option-label correct">b) L'exception est trop générale, il vaut mieux spécifier le type</div>
+            <div class="option-label">c) Il manque un bloc <code>else</code></div>
+            <div class="option-label">d) La syntaxe est incorrecte</div>
+        </div>
+        <div class="explanation">Utiliser <code>except:</code> sans spécifier le type d'exception capture toutes les exceptions, ce qui peut masquer des erreurs inattendues. Il est préférable d'être spécifique avec <code>except ValueError:</code>.</div>
+    </div>
+    
+    <hr>
+    
+    <div class="question">
+        <h2>Question 6</h2>
+        <p>Quelle exception est levée lors d'une division par zéro ?</p>
+        <div class="options">
+            <div class="option-label">a) <code>ValueError</code></div>
+            <div class="option-label correct">b) <code>ZeroDivisionError</code></div>
+            <div class="option-label">c) <code>MathError</code></div>
+            <div class="option-label">d) <code>DivisionError</code></div>
+        </div>
+        <div class="explanation"><code>ZeroDivisionError</code> est l'exception spécifique levée par Python lors d'une tentative de division par zéro.</div>
+    </div>
+    
+    <hr>
+    
+    <div class="question">
+        <h2>Question 7</h2>
+        <p>Comment peut-on gérer plusieurs types d'exceptions différemment ?</p>
+        <div class="options">
+            <div class="option-label">a) En utilisant plusieurs blocs <code>try</code></div>
+            <div class="option-label correct">b) En utilisant plusieurs blocs <code>except</code> à la suite</div>
+            <div class="option-label">c) C'est impossible en Python</div>
+            <div class="option-label">d) En utilisant <code>except all:</code></div>
+        </div>
+        <div class="explanation">Python permet d'avoir plusieurs blocs <code>except</code> après un <code>try</code>, chacun gérant un type d'exception différent.</div>
+    </div>
+    
+    <hr>
+    
+    <div class="question">
+        <h2>Question 8</h2>
+        <p>À quoi sert le bloc <code>finally</code> dans la gestion des exceptions ?</p>
+        <div class="options">
+            <div class="option-label">a) Il s'exécute uniquement en cas d'erreur</div>
+            <div class="option-label correct">b) Il s'exécute toujours, qu'il y ait une exception ou non</div>
+            <div class="option-label">c) Il empêche les exceptions de se produire</div>
+            <div class="option-label">d) Il n'existe pas en Python</div>
+        </div>
+        <div class="explanation">Le bloc <code>finally</code> s'exécute toujours, que le <code>try</code> réussisse ou qu'une exception soit levée. C'est idéal pour le nettoyage (fermer des fichiers, etc.).</div>
+    </div>
+    
+    <hr>
+    
+    <div class="question">
+        <h2>Question 9</h2>
+        <p>Pourquoi utiliser une boucle <code>while True</code> avec <code>try-except</code> pour valider une entrée utilisateur ?</p>
+        <div class="options">
+            <div class="option-label">a) Pour créer une boucle infinie</div>
+            <div class="option-label correct">b) Pour redemander l'entrée jusqu'à obtenir une valeur valide</div>
+            <div class="option-label">c) C'est une mauvaise pratique</div>
+            <div class="option-label">d) Pour améliorer les performances</div>
+        </div>
+        <div class="explanation">Cette combinaison permet de continuer à demander une entrée jusqu'à ce que l'utilisateur fournisse une valeur valide, améliorant l'expérience utilisateur.</div>
+    </div>
+    
+    <hr>
+    
+    <div class="question">
+        <h2>Question 10</h2>
+        <p>Quelle est la meilleure pratique concernant le code dans le bloc <code>try</code> ?</p>
+        <div class="options">
+            <div class="option-label">a) Mettre tout le programme dans le bloc <code>try</code></div>
+            <div class="option-label correct">b) Mettre uniquement le code susceptible de lever une exception</div>
+            <div class="option-label">c) Ne jamais utiliser de bloc <code>try</code></div>
+            <div class="option-label">d) Toujours utiliser <code>try</code> avec <code>finally</code></div>
+        </div>
+        <div class="explanation">Il est recommandé de minimiser le code dans le bloc <code>try</code> pour mieux identifier la source des exceptions et éviter de capturer des exceptions non prévues.</div>
+    </div>
+    
+    <div class="summary">
+        <h3>Résumé des réponses correctes</h3>
+        <p><strong>1.</strong> b) Syntaxe avant exécution, runtime pendant &nbsp;&nbsp;
+        <strong>2.</strong> c) <code>ValueError</code> &nbsp;&nbsp;
+        <strong>3.</strong> c) Si aucune exception &nbsp;&nbsp;
+        <strong>4.</strong> c) Ne fait rien &nbsp;&nbsp;
+        <strong>5.</strong> b) Exception trop générale</p>
+        <p><strong>6.</strong> b) <code>ZeroDivisionError</code> &nbsp;&nbsp;
+        <strong>7.</strong> b) Plusieurs blocs <code>except</code> &nbsp;&nbsp;
+        <strong>8.</strong> b) S'exécute toujours &nbsp;&nbsp;
+        <strong>9.</strong> b) Validation d'entrée &nbsp;&nbsp;
+        <strong>10.</strong> b) Code minimal dans <code>try</code></p>
+    </div>
+</body>
+</html>

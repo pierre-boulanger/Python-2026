@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Examen Final - Programmation Python pour Ingénieurs</title>
+    <style>
+        @media print {
+            body {
+                margin: 0;
+                padding: 20px;
+            }
+            .no-print {
+                display: none;
+            }
+            .correct {
+                background-color: #d4edda !important;
+                print-color-adjust: exact;
+                -webkit-print-color-adjust: exact;
+            }
+        }
+        
+        body {
+            font-family: Arial, sans-serif;
+            line-height: 1.6;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+            color: #333;
+        }
+        
+        h1 {
+            color: #2c3e50;
+            border-bottom: 3px solid #e74c3c;
+            padding-bottom: 10px;
+            margin-bottom: 30px;
+        }
+        
+        h2 {
+            color: #34495e;
+            margin-top: 30px;
+            margin-bottom: 15px;
+        }
+        
+        .header-info {
+            background-color: #ffe3e3;
+            padding: 15px;
+            border-radius: 5px;
+            margin-bottom: 30px;
+            text-align: center;
+            font-weight: bold;
+            font-size: 18px;
+            color: #c0392b;
+        }
+        
+        .question {
+            margin-bottom: 25px;
+            page-break-inside: avoid;
+        }
+        
+        .options {
+            margin-left: 20px;
+            line-height: 2;
+        }
+        
+        .option-label {
+            display: block;
+            margin-bottom: 8px;
+            padding: 10px;
+            border: 2px solid #e0e0e0;
+            border-radius: 5px;
+        }
+        
+        .option-label.correct {
+            background-color: #ffe3e3;
+            border-color: #e74c3c;
+            font-weight: bold;
+            position: relative;
+        }
+        
+        .option-label.correct::after {
+            content: "✓";
+            position: absolute;
+            right: 15px;
+            color: #e74c3c;
+            font-size: 20px;
+        }
+        
+        pre {
+            background-color: #f4f4f4;
+            padding: 10px;
+            border-radius: 5px;
+            overflow-x: auto;
+            margin: 10px 0;
+            white-space: pre-wrap;
+        }
+        
+        code {
+            background-color: #f4f4f4;
+            padding: 2px 4px;
+            border-radius: 3px;
+            font-family: 'Courier New', monospace;
+        }
+        
+        .print-button {
+            background-color: #e74c3c;
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+            margin-bottom: 20px;
+        }
+        
+        .print-button:hover {
+            background-color: #c0392b;
+        }
+        
+        hr {
+            margin: 20px 0;
+            border: none;
+            border-top: 1px solid #ddd;
+        }
+        
+        .explanation {
+            background-color: #f8f9fa;
+            padding: 10px;
+            margin-top: 10px;
+            border-left: 4px solid #e74c3c;
+            font-style: italic;
+            color: #666;
+        }
+        
+        .summary {
+            background-color: #f0f0f0;
+            padding: 20px;
+            border-radius: 5px;
+            margin-top: 30px;
+        }
+        
+        .summary h3 {
+            margin-top: 0;
+            color: #2c3e50;
+        }
+    </style>
+</head>
+<body>
+    <button class="print-button no-print" onclick="window.print()">Imprimer / Sauvegarder en PDF</button>
+    
+    <h1>Examen Finale - Programmation Python pour Ingénieurse</h1>
+    
+    <div class="header-info">
+        CORRIGÉ - Version Enseignant
+    </div>
+    
+    <div class="question">
+        <h2>Question 1</h2>
+        <p>Quelle sera la sortie de ce code ?</p>
+        <pre>def modifier_liste(lst):
+    lst.append(4)
+    lst = [1, 2, 3]
+    lst.append(4)
+
+ma_liste = [10, 20, 30]
+modifier_liste(ma_liste)
+print(ma_liste)</pre>
+        <div class="options">
+            <div class="option-label correct">a) [10, 20, 30, 4]</div>
+            <div class="option-label">b) [1, 2, 3, 4]</div>
+            <div class="option-label">c) [10, 20, 30]</div>
+            <div class="option-label">d) [1, 2, 3, 4, 10, 20, 30, 4]</div>
+        </div>
+        <div class="explanation">Le premier <code>lst.append(4)</code> modifie la liste originale. La réassignation <code>lst = [1, 2, 3]</code> crée une nouvelle variable locale, donc les opérations suivantes n'affectent pas la liste originale.</div>
+    </div>
+    
+    <hr>
+    
+    <div class="question">
+        <h2>Question 2</h2>
+        <p>Quel est le résultat de cette compréhension de liste ?</p>
+        <pre>resultat = [x**2 for x in range(5) if x % 2 == 1]
+print(resultat)</pre>
+        <div class="options">
+            <div class="option-label">a) [0, 1, 4, 9, 16]</div>
+            <div class="option-label correct">b) [1, 9]</div>
+            <div class="option-label">c) [1, 3]</div>
+            <div class="option-label">d) [0, 4, 16]</div>
+        </div>
+        <div class="explanation">La compréhension élève au carré seulement les nombres impairs de range(5). Les nombres impairs sont 1 et 3, donc 1² = 1 et 3² = 9.</div>
+    </div>
+    
+    <hr>
+    
+    <div class="question">
+        <h2>Question 3</h2>
+        <p>Qu'affichera ce code ?</p>
+        <pre>def externe():
+    x = 10
+    def interne():
+        nonlocal x
+        x += 5
+        return x
+    return interne()
+
+print(externe())</pre>
+        <div class="options">
+            <div class="option-label">a) 10</div>
+            <div class="option-label correct">b) 15</div>
+            <div class="option-label">c) UnboundLocalError</div>
+            <div class="option-label">d) NameError</div>
+        </div>
+        <div class="explanation">Le mot-clé <code>nonlocal</code> permet à la fonction interne de modifier la variable <code>x</code> de la portée externe. Donc x devient 10 + 5 = 15.</div>
+    </div>
+    
+    <hr>
+    
+    <div class="question">
+        <h2>Question 4</h2>
+        <p>Quelle est la sortie de cette expression génératrice ?</p>
+        <pre>gen = (x * 2 for x in range(3))
+print(list(gen))
+print(list(gen))</pre>
+        <div class="options">
+            <div class="option-label">a) [0, 2, 4]<br>&nbsp;&nbsp;&nbsp;&nbsp;[0, 2, 4]</div>
+            <div class="option-label correct">b) [0, 2, 4]<br>&nbsp;&nbsp;&nbsp;&nbsp;[]</div>
+            <div class="option-label">c) []<br>&nbsp;&nbsp;&nbsp;&nbsp;[0, 2, 4]</div>
+            <div class="option-label">d) [0, 1, 2]<br>&nbsp;&nbsp;&nbsp;&nbsp;[0, 1, 2]</div>
+        </div>
+        <div class="explanation">Les générateurs ne peuvent être consommés qu'une seule fois. Après le premier appel <code>list(gen)</code>, le générateur est épuisé et retourne une liste vide au second appel.</div>
+    </div>
+    
+    <hr>
+    
+    <div class="question">
+        <h2>Question 5</h2>
+        <p>Quelle sera la sortie de ce code impliquant des méthodes de dictionnaire ?</p>
+        <pre>d1 = {'a': 1, 'b': 2}
+d2 = {'b': 3, 'c': 4}
+d1.update(d2)
+print(d1)</pre>
+        <div class="options">
+            <div class="option-label">a) {'a': 1, 'b': 2, 'c': 4}</div>
+            <div class="option-label correct">b) {'a': 1, 'b': 3, 'c': 4}</div>
+            <div class="option-label">c) {'b': 3, 'c': 4}</div>
+            <div class="option-label">d) {'a': 1, 'b': [2, 3], 'c': 4}</div>
+        </div>
+        <div class="explanation">La méthode <code>update()</code> fusionne les dictionnaires. Quand des clés sont en conflit, les valeurs du dictionnaire de mise à jour (d2) écrasent les valeurs originales.</div>
+    </div>
+    
+    <hr>
+    
+    <div class="question">
+        <h2>Question 6</h2>
+        <p>Quel est le résultat de ce code utilisant <code>*args</code> et <code>**kwargs</code> ?</p>
+        <pre>def func(*args, **kwargs):
+    return len(args) + len(kwargs)
+
+resultat = func(1, 2, 3, nom="Alice", age=30)
+print(resultat)</pre>
+        <div class="options">
+            <div class="option-label">a) 3</div>
+            <div class="option-label correct">b) 5</div>
+            <div class="option-label">c) 2</div>
+            <div class="option-label">d) TypeError</div>
+        </div>
+        <div class="explanation">args contient (1, 2, 3) avec une longueur de 3, et kwargs contient {'nom': 'Alice', 'age': 30} avec une longueur de 2. Total : 3 + 2 = 5.</div>
+    </div>
+    
+    <hr>
+    
+    <div class="question">
+        <h2>Question 7</h2>
+        <p>Qu'affichera ce code lors de l'utilisation de décorateurs ?</p>
+        <pre>def decorateur(func):
+    def wrapper(*args, **kwargs):
+        print("Avant")
+        resultat = func(*args, **kwargs)
+        print("Après")
+        return resultat
+    return wrapper
+
+@decorateur
+def saluer(nom):
+    print(f"Bonjour, {nom}")
+
+saluer("Monde")</pre>
+        <div class="options">
+            <div class="option-label">a) Bonjour, Monde</div>
+            <div class="option-label correct">b) Avant<br>&nbsp;&nbsp;&nbsp;&nbsp;Bonjour, Monde<br>&nbsp;&nbsp;&nbsp;&nbsp;Après</div>
+            <div class="option-label">c) Avant<br>&nbsp;&nbsp;&nbsp;&nbsp;Après<br>&nbsp;&nbsp;&nbsp;&nbsp;Bonjour, Monde</div>
+            <div class="option-label">d) Avant<br>&nbsp;&nbsp;&nbsp;&nbsp;Après</div>
+        </div>
+        <div class="explanation">Le décorateur enveloppe la fonction, exécutant "Avant", puis la fonction originale, puis "Après" dans cet ordre.</div>
+    </div>
+    
+    <hr>
+    
+    <div class="question">
+        <h2>Question 8</h2>
+        <p>Quelle est la sortie de ce code utilisant la fonction <code>zip</code> ?</p>
+        <pre>liste1 = [1, 2, 3, 4]
+liste2 = ['a', 'b', 'c']
+resultat = list(zip(liste1, liste2))
+print(resultat)</pre>
+        <div class="options">
+            <div class="option-label">a) [(1, 'a'), (2, 'b'), (3, 'c'), (4, None)]</div>
+            <div class="option-label correct">b) [(1, 'a'), (2, 'b'), (3, 'c')]</div>
+            <div class="option-label">c) [1, 2, 3, 4, 'a', 'b', 'c']</div>
+            <div class="option-label">d) [(1, 2, 3, 4), ('a', 'b', 'c')]</div>
+        </div>
+        <div class="explanation">La fonction <code>zip()</code> apparie les éléments des deux listes mais s'arrête quand la liste la plus courte est épuisée. Aucun remplissage n'est ajouté pour les éléments manquants.</div>
+    </div>
+    
+    <hr>
+    
+    <div class="question">
+        <h2>Question 9</h2>
+        <p>Qu'affichera ce code d'héritage de classe ?</p>
+        <pre>class Parent:
+    def __init__(self):
+        self.valeur = "parent"
+    
+    def afficher(self):
+        print(self.valeur)
+
+class Enfant(Parent):
+    def __init__(self):
+        super().__init__()
+        self.valeur = "enfant"
+
+obj = Enfant()
+obj.afficher()</pre>
+        <div class="options">
+            <div class="option-label">a) parent</div>
+            <div class="option-label correct">b) enfant</div>
+            <div class="option-label">c) AttributeError</div>
+            <div class="option-label">d) None</div>
+        </div>
+        <div class="explanation">Le constructeur Enfant appelle d'abord le constructeur Parent (définissant valeur à "parent"), puis l'écrase immédiatement avec "enfant".</div>
+    </div>
+    
+    <hr>
+    
+    <div class="question">
+        <h2>Question 10</h2>
+        <p>Quel est le résultat de cette combinaison lambda et map ?</p>
+        <pre>nombres = [1, 2, 3, 4, 5]
+resultat = list(map(lambda x: x**2 if x % 2 == 0 else x*3, nombres))
+print(resultat)</pre>
+        <div class="options">
+            <div class="option-label">a) [1, 4, 9, 16, 25]</div>
+            <div class="option-label correct">b) [3, 4, 9, 16, 15]</div>
+            <div class="option-label">c) [1, 4, 3, 16, 5]</div>
+            <div class="option-label">d) [3, 4, 9, 16, 25]</div>
+        </div>
+        <div class="explanation">Pour chaque nombre : si pair, l'élever au carré ; si impair, le multiplier par 3. Donc : 1*3=3, 2²=4, 3*3=9, 4²=16, 5*3=15.</div>
+    </div>
+    
+    <div class="summary">
+        <h3>Résumé des réponses correctes</h3>
+        <p><strong>1.</strong> a) [10, 20, 30, 4] &nbsp;&nbsp;
+        <strong>2.</strong> b) [1, 9] &nbsp;&nbsp;
+        <strong>3.</strong> b) 15 &nbsp;&nbsp;
+        <strong>4.</strong> b) Épuisement du générateur &nbsp;&nbsp;
+        <strong>5.</strong> b) {'a': 1, 'b': 3, 'c': 4}</p>
+        <p><strong>6.</strong> b) 5 &nbsp;&nbsp;
+        <strong>7.</strong> b) Avant/Bonjour/Après &nbsp;&nbsp;
+        <strong>8.</strong> b) [(1, 'a'), (2, 'b'), (3, 'c')] &nbsp;&nbsp;
+        <strong>9.</strong> b) enfant &nbsp;&nbsp;
+        <strong>10.</strong> b) [3, 4, 9, 16, 15]</p>
+    </div>
+</body>
+</html>

@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quiz Module 9 - Corrigé</title>
+    <style>
+        @media print {
+            body {
+                margin: 0;
+                padding: 20px;
+            }
+            .no-print {
+                display: none;
+            }
+            .correct {
+                background-color: #d4edda !important;
+                print-color-adjust: exact;
+                -webkit-print-color-adjust: exact;
+            }
+        }
+        
+        body {
+            font-family: Arial, sans-serif;
+            line-height: 1.6;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+            color: #333;
+        }
+        
+        h1 {
+            color: #2c3e50;
+            border-bottom: 3px solid #27ae60;
+            padding-bottom: 10px;
+            margin-bottom: 30px;
+        }
+        
+        h2 {
+            color: #34495e;
+            margin-top: 30px;
+            margin-bottom: 15px;
+        }
+        
+        .header-info {
+            background-color: #e8f8f5;
+            padding: 15px;
+            border-radius: 5px;
+            margin-bottom: 30px;
+            text-align: center;
+            font-weight: bold;
+            font-size: 18px;
+            color: #229954;
+        }
+        
+        .question {
+            margin-bottom: 25px;
+            page-break-inside: avoid;
+        }
+        
+        .code-block {
+            background-color: #f4f4f4;
+            padding: 10px;
+            border-radius: 5px;
+            font-family: 'Courier New', monospace;
+            margin: 10px 0;
+            overflow-x: auto;
+        }
+        
+        .options {
+            margin-left: 20px;
+            line-height: 2;
+        }
+        
+        .option-label {
+            display: block;
+            margin-bottom: 8px;
+            padding: 10px;
+            border: 2px solid #e0e0e0;
+            border-radius: 5px;
+        }
+        
+        .option-label.correct {
+            background-color: #e8f8f5;
+            border-color: #27ae60;
+            font-weight: bold;
+            position: relative;
+        }
+        
+        .option-label.correct::after {
+            content: "✓";
+            position: absolute;
+            right: 15px;
+            color: #27ae60;
+            font-size: 20px;
+        }
+        
+        pre {
+            background-color: #f4f4f4;
+            padding: 10px;
+            border-radius: 5px;
+            overflow-x: auto;
+            margin: 10px 0;
+            white-space: pre-wrap;
+        }
+        
+        code {
+            background-color: #f4f4f4;
+            padding: 2px 4px;
+            border-radius: 3px;
+            font-family: 'Courier New', monospace;
+        }
+        
+        .print-button {
+            background-color: #27ae60;
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+            margin-bottom: 20px;
+        }
+        
+        .print-button:hover {
+            background-color: #229954;
+        }
+        
+        hr {
+            margin: 20px 0;
+            border: none;
+            border-top: 1px solid #ddd;
+        }
+        
+        .explanation {
+            background-color: #f8f9fa;
+            padding: 10px;
+            margin-top: 10px;
+            border-left: 4px solid #27ae60;
+            font-style: italic;
+            color: #666;
+        }
+        
+        .summary {
+            background-color: #f0f0f0;
+            padding: 20px;
+            border-radius: 5px;
+            margin-top: 30px;
+        }
+        
+        .summary h3 {
+            margin-top: 0;
+            color: #2c3e50;
+        }
+    </style>
+</head>
+<body>
+    <button class="print-button no-print" onclick="window.print()">Imprimer / Sauvegarder en PDF</button>
+    
+    <h1>Quiz Module 9 - Programmation Orientée Objet en Python</h1>
+    
+    <div class="header-info">
+        CORRIGÉ - Version Enseignant
+    </div>
+    
+    <div class="question">
+        <h2>Question 1</h2>
+        <p>Qu'est-ce que la méthode <code>__init__</code> dans une classe Python ?</p>
+        <div class="options">
+            <div class="option-label">a) Une méthode pour supprimer un objet</div>
+            <div class="option-label correct">b) Le constructeur de la classe</div>
+            <div class="option-label">c) Une méthode pour copier un objet</div>
+            <div class="option-label">d) Une méthode pour comparer deux objets</div>
+        </div>
+        <div class="explanation">La méthode <code>__init__</code> est le constructeur de la classe. Elle est appelée automatiquement lors de la création d'une nouvelle instance de la classe et permet d'initialiser les attributs de l'objet.</div>
+    </div>
+    
+    <hr>
+    
+    <div class="question">
+        <h2>Question 2</h2>
+        <p>Que représente le paramètre <code>self</code> dans une méthode de classe ?</p>
+        <div class="options">
+            <div class="option-label">a) Le nom de la classe</div>
+            <div class="option-label correct">b) L'instance actuelle de l'objet</div>
+            <div class="option-label">c) Le type de données de l'objet</div>
+            <div class="option-label">d) La classe parent de l'objet</div>
+        </div>
+        <div class="explanation">Le paramètre <code>self</code> fait référence à l'instance actuelle de l'objet. Il permet d'accéder aux attributs et méthodes de cette instance spécifique à l'intérieur des méthodes de la classe.</div>
+    </div>
+    
+    <hr>
+    
+    <div class="question">
+        <h2>Question 3</h2>
+        <p>Quelle est la convention de nommage pour les classes en Python ?</p>
+        <div class="options">
+            <div class="option-label">a) snake_case</div>
+            <div class="option-label">b) camelCase</div>
+            <div class="option-label correct">c) PascalCase</div>
+            <div class="option-label">d) UPPER_CASE</div>
+        </div>
+        <div class="explanation">En Python, la convention pour nommer les classes est le PascalCase (aussi appelé CapWords), où chaque mot commence par une majuscule sans espaces ni underscores. Exemple : <code>StudentManager</code>, <code>BankAccount</code>.</div>
+    </div>
+    
+    <hr>
+    
+    <div class="question">
+        <h2>Question 4</h2>
+        <p>Que fait la méthode magique <code>__str__</code> ?</p>
+        <div class="options">
+            <div class="option-label">a) Convertit l'objet en entier</div>
+            <div class="option-label correct">b) Définit la représentation sous forme de chaîne de l'objet</div>
+            <div class="option-label">c) Calcule la longueur de l'objet</div>
+            <div class="option-label">d) Compare deux objets</div>
+        </div>
+        <div class="explanation">La méthode <code>__str__</code> définit comment l'objet sera représenté sous forme de chaîne de caractères. Elle est appelée automatiquement par <code>print()</code> et <code>str()</code> pour afficher l'objet de manière lisible.</div>
+    </div>
+    
+    <hr>
+    
+    <div class="question">
+        <h2>Question 5</h2>
+        <p>Quel décorateur utilise-t-on pour créer une propriété (getter) ?</p>
+        <div class="options">
+            <div class="option-label">a) <code>@getter</code></div>
+            <div class="option-label correct">b) <code>@property</code></div>
+            <div class="option-label">c) <code>@attribute</code></div>
+            <div class="option-label">d) <code>@accessor</code></div>
+        </div>
+        <div class="explanation">Le décorateur <code>@property</code> transforme une méthode en propriété, permettant d'accéder à un attribut comme s'il s'agissait d'une variable tout en exécutant du code (getter). Il peut être combiné avec un setter pour contrôler les modifications.</div>
+    </div>
+    
+    <hr>
+    
+    <div class="question">
+        <h2>Question 6</h2>
+        <p>Quelle est la différence entre <code>@classmethod</code> et une méthode d'instance ?</p>
+        <div class="options">
+            <div class="option-label correct">a) <code>@classmethod</code> reçoit <code>cls</code> au lieu de <code>self</code></div>
+            <div class="option-label">b) <code>@classmethod</code> est plus rapide</div>
+            <div class="option-label">c) <code>@classmethod</code> ne peut pas accéder aux attributs</div>
+            <div class="option-label">d) Il n'y a aucune différence</div>
+        </div>
+        <div class="explanation">Une méthode de classe (<code>@classmethod</code>) reçoit la classe elle-même comme premier paramètre (conventionnellement nommé <code>cls</code>) au lieu de l'instance (<code>self</code>). Elle peut être appelée sur la classe directement sans créer d'instance.</div>
+    </div>
+    
+    <hr>
+    
+    <div class="question">
+        <h2>Question 7</h2>
+        <p>Comment indique-t-on qu'une classe hérite d'une autre classe ?</p>
+        <div class="options">
+            <div class="option-label">a) <code>class Enfant extends Parent:</code></div>
+            <div class="option-label correct">b) <code>class Enfant(Parent):</code></div>
+            <div class="option-label">c) <code>class Enfant inherits Parent:</code></div>
+            <div class="option-label">d) <code>class Enfant -> Parent:</code></div>
+        </div>
+        <div class="explanation">En Python, l'héritage se déclare en plaçant le nom de la classe parent entre parenthèses après le nom de la classe enfant : <code>class Enfant(Parent):</code>. La classe enfant hérite ainsi de tous les attributs et méthodes de la classe parent.</div>
+    </div>
+    
+    <hr>
+    
+    <div class="question">
+        <h2>Question 8</h2>
+        <p>Que signifie le polymorphisme en programmation orientée objet ?</p>
+        <div class="options">
+            <div class="option-label">a) Créer plusieurs instances d'une classe</div>
+            <div class="option-label">b) Avoir plusieurs constructeurs dans une classe</div>
+            <div class="option-label correct">c) La capacité d'objets différents à répondre à la même méthode</div>
+            <div class="option-label">d) L'héritage de plusieurs classes à la fois</div>
+        </div>
+        <div class="explanation">Le polymorphisme permet à des objets de types différents de répondre à la même méthode ou interface, chacun à sa manière. Par exemple, différents types d'animaux peuvent tous avoir une méthode <code>faire_son()</code> qui produit des sons différents.</div>
+    </div>
+    
+    <hr>
+    
+    <div class="question">
+        <h2>Question 9</h2>
+        <p>Que fait <code>raise ValueError("message")</code> dans une classe ?</p>
+        <div class="options">
+            <div class="option-label">a) Affiche un message d'avertissement</div>
+            <div class="option-label correct">b) Lève une exception avec un message d'erreur</div>
+            <div class="option-label">c) Retourne une valeur par défaut</div>
+            <div class="option-label">d) Arrête l'exécution du programme</div>
+        </div>
+        <div class="explanation"><code>raise ValueError("message")</code> lève une exception de type <code>ValueError</code> avec un message d'erreur personnalisé. Cela permet de signaler qu'une valeur inappropriée a été fournie et d'interrompre l'exécution normale du programme.</div>
+    </div>
+    
+    <hr>
+    
+    <div class="question">
+        <h2>Question 10</h2>
+        <p>Dans le code suivant, que fait la méthode <code>__add__</code> ?</p>
+        <div class="code-block">
+class Vault:
+    def __init__(self, galleons):
+        self.galleons = galleons
+    
+    def __add__(self, other):
+        return Vault(self.galleons + other.galleons)
+        </div>
+        <div class="options">
+            <div class="option-label">a) Additionne deux nombres</div>
+            <div class="option-label correct">b) Surcharge l'opérateur + pour les objets Vault</div>
+            <div class="option-label">c) Ajoute un élément à une liste</div>
+            <div class="option-label">d) Concatène deux chaînes de caractères</div>
+        </div>
+        <div class="explanation">La méthode <code>__add__</code> surcharge l'opérateur <code>+</code> pour les objets de type <code>Vault</code>. Cela permet d'utiliser <code>vault1 + vault2</code> pour créer un nouveau <code>Vault</code> contenant la somme des galleons des deux coffres.</div>
+    </div>
+    
+    <div class="summary">
+        <h3>Résumé des réponses correctes</h3>
+        <p><strong>1.</strong> b) Le constructeur de la classe &nbsp;&nbsp;
+        <strong>2.</strong> b) L'instance actuelle &nbsp;&nbsp;
+        <strong>3.</strong> c) PascalCase &nbsp;&nbsp;
+        <strong>4.</strong> b) Représentation sous forme de chaîne &nbsp;&nbsp;
+        <strong>5.</strong> b) <code>@property</code></p>
+        <p><strong>6.</strong> a) Reçoit <code>cls</code> au lieu de <code>self</code> &nbsp;&nbsp;
+        <strong>7.</strong> b) <code>class Enfant(Parent):</code> &nbsp;&nbsp;
+        <strong>8.</strong> c) Objets différents, même méthode &nbsp;&nbsp;
+        <strong>9.</strong> b) Lève une exception &nbsp;&nbsp;
+        <strong>10.</strong> b) Surcharge l'opérateur +</p>
+    </div>
+</body>
+</html>

@@ -1,0 +1,570 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Examen Final - Programmation Python pour Ingénieurs</title>
+    <style>
+        @media print {
+            body {
+                margin: 0;
+                padding: 20px;
+            }
+            .no-print {
+                display: none;
+            }
+            .selected {
+                background-color: #e3e3e3 !important;
+                print-color-adjust: exact;
+                -webkit-print-color-adjust: exact;
+            }
+        }
+        
+        body {
+            font-family: Arial, sans-serif;
+            line-height: 1.6;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+            color: #333;
+        }
+        
+        h1 {
+            color: #2c3e50;
+            border-bottom: 3px solid #e74c3c;
+            padding-bottom: 10px;
+            margin-bottom: 30px;
+        }
+        
+        h2 {
+            color: #34495e;
+            margin-top: 30px;
+            margin-bottom: 15px;
+        }
+        
+        .instructions {
+            background-color: #ecf0f1;
+            padding: 15px;
+            border-radius: 5px;
+            margin-bottom: 30px;
+            font-style: italic;
+        }
+        
+        .question {
+            margin-bottom: 25px;
+            page-break-inside: avoid;
+        }
+        
+        .code-block {
+            background-color: #f4f4f4;
+            padding: 10px;
+            border-radius: 5px;
+            font-family: 'Courier New', monospace;
+            margin: 10px 0;
+            overflow-x: auto;
+        }
+        
+        .options {
+            margin-left: 20px;
+            line-height: 2;
+        }
+        
+        .option-label {
+            display: block;
+            margin-bottom: 8px;
+            padding: 10px;
+            border: 2px solid #e0e0e0;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            user-select: none;
+        }
+        
+        .option-label:hover {
+            background-color: #f8f9fa;
+            border-color: #e74c3c;
+        }
+        
+        .option-label.selected {
+            background-color: #ffe3e3;
+            border-color: #e74c3c;
+            font-weight: bold;
+        }
+        
+        input[type="radio"] {
+            display: none;
+        }
+        
+        pre {
+            background-color: #f4f4f4;
+            padding: 10px;
+            border-radius: 5px;
+            overflow-x: auto;
+            margin: 10px 0;
+            white-space: pre-wrap;
+        }
+        
+        code {
+            background-color: #f4f4f4;
+            padding: 2px 4px;
+            border-radius: 3px;
+            font-family: 'Courier New', monospace;
+        }
+        
+        .student-info {
+            border: 1px solid #ddd;
+            padding: 20px;
+            margin-bottom: 30px;
+            border-radius: 5px;
+        }
+        
+        .student-info input {
+            border: none;
+            border-bottom: 1px solid #666;
+            padding: 5px;
+            font-size: 16px;
+            width: 300px;
+        }
+        
+        .student-info p {
+            margin: 10px 0;
+        }
+        
+        .button-container {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+        
+        .button {
+            background-color: #e74c3c;
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+        
+        .button:hover {
+            background-color: #c0392b;
+        }
+        
+        .reset-button {
+            background-color: #95a5a6;
+        }
+        
+        .reset-button:hover {
+            background-color: #7f8c8d;
+        }
+        
+        hr {
+            margin: 20px 0;
+            border: none;
+            border-top: 1px solid #ddd;
+        }
+        
+        .progress {
+            background-color: #f0f0f0;
+            border-radius: 10px;
+            height: 20px;
+            margin-bottom: 20px;
+            overflow: hidden;
+        }
+        
+        .progress-bar {
+            background-color: #e74c3c;
+            height: 100%;
+            width: 0%;
+            transition: width 0.3s ease;
+            text-align: center;
+            line-height: 20px;
+            color: white;
+            font-size: 12px;
+        }
+    </style>
+</head>
+<body>
+    <div class="button-container no-print">
+        <button class="button" onclick="window.print()">Imprimer / Sauvegarder en PDF</button>
+        <button class="button reset-button" onclick="resetQuiz()">Réinitialiser</button>
+    </div>
+    
+    <h1>Examen Final - Programmation Python pour Ingénieurs</h1>
+    
+    <div class="student-info">
+        <p><strong>Nom :</strong> <input type="text" placeholder="Entrez votre nom"></p>
+        <p><strong>Date :</strong> <input type="date"></p>
+    </div>
+    
+    <div class="progress no-print">
+        <div class="progress-bar" id="progressBar">0%</div>
+    </div>
+    
+    <div class="instructions">
+        <strong>Instructions :</strong> Pour chaque question, cliquez sur la réponse de votre choix. Votre sélection sera mise en évidence. Vous pouvez changer votre réponse à tout moment.
+    </div>
+    
+    <form id="quizForm">
+        <div class="question">
+            <h2>Question 1</h2>
+            <p>Quelle sera la sortie de ce code ?</p>
+            <pre>def modifier_liste(lst):
+    lst.append(4)
+    lst = [1, 2, 3]
+    lst.append(4)
+
+ma_liste = [10, 20, 30]
+modifier_liste(ma_liste)
+print(ma_liste)</pre>
+            <div class="options">
+                <label class="option-label">
+                    <input type="radio" name="q1" value="a">
+                    a) [10, 20, 30, 4]
+                </label>
+                <label class="option-label">
+                    <input type="radio" name="q1" value="b">
+                    b) [1, 2, 3, 4]
+                </label>
+                <label class="option-label">
+                    <input type="radio" name="q1" value="c">
+                    c) [10, 20, 30]
+                </label>
+                <label class="option-label">
+                    <input type="radio" name="q1" value="d">
+                    d) [1, 2, 3, 4, 10, 20, 30, 4]
+                </label>
+            </div>
+        </div>
+        
+        <hr>
+        
+        <div class="question">
+            <h2>Question 2</h2>
+            <p>Quel est le résultat de cette compréhension de liste ?</p>
+            <pre>resultat = [x**2 for x in range(5) if x % 2 == 1]
+print(resultat)</pre>
+            <div class="options">
+                <label class="option-label">
+                    <input type="radio" name="q2" value="a">
+                    a) [0, 1, 4, 9, 16]
+                </label>
+                <label class="option-label">
+                    <input type="radio" name="q2" value="b">
+                    b) [1, 9]
+                </label>
+                <label class="option-label">
+                    <input type="radio" name="q2" value="c">
+                    c) [1, 3]
+                </label>
+                <label class="option-label">
+                    <input type="radio" name="q2" value="d">
+                    d) [0, 4, 16]
+                </label>
+            </div>
+        </div>
+        
+        <hr>
+        
+        <div class="question">
+            <h2>Question 3</h2>
+            <p>Qu'affichera ce code ?</p>
+            <pre>def externe():
+    x = 10
+    def interne():
+        nonlocal x
+        x += 5
+        return x
+    return interne()
+
+print(externe())</pre>
+            <div class="options">
+                <label class="option-label">
+                    <input type="radio" name="q3" value="a">
+                    a) 10
+                </label>
+                <label class="option-label">
+                    <input type="radio" name="q3" value="b">
+                    b) 15
+                </label>
+                <label class="option-label">
+                    <input type="radio" name="q3" value="c">
+                    c) UnboundLocalError
+                </label>
+                <label class="option-label">
+                    <input type="radio" name="q3" value="d">
+                    d) NameError
+                </label>
+            </div>
+        </div>
+        
+        <hr>
+        
+        <div class="question">
+            <h2>Question 4</h2>
+            <p>Quelle est la sortie de cette expression génératrice ?</p>
+            <pre>gen = (x * 2 for x in range(3))
+print(list(gen))
+print(list(gen))</pre>
+            <div class="options">
+                <label class="option-label">
+                    <input type="radio" name="q4" value="a">
+                    a) [0, 2, 4]<br>&nbsp;&nbsp;&nbsp;&nbsp;[0, 2, 4]
+                </label>
+                <label class="option-label">
+                    <input type="radio" name="q4" value="b">
+                    b) [0, 2, 4]<br>&nbsp;&nbsp;&nbsp;&nbsp;[]
+                </label>
+                <label class="option-label">
+                    <input type="radio" name="q4" value="c">
+                    c) []<br>&nbsp;&nbsp;&nbsp;&nbsp;[0, 2, 4]
+                </label>
+                <label class="option-label">
+                    <input type="radio" name="q4" value="d">
+                    d) [0, 1, 2]<br>&nbsp;&nbsp;&nbsp;&nbsp;[0, 1, 2]
+                </label>
+            </div>
+        </div>
+        
+        <hr>
+        
+        <div class="question">
+            <h2>Question 5</h2>
+            <p>Quelle sera la sortie de ce code impliquant des méthodes de dictionnaire ?</p>
+            <pre>d1 = {'a': 1, 'b': 2}
+d2 = {'b': 3, 'c': 4}
+d1.update(d2)
+print(d1)</pre>
+            <div class="options">
+                <label class="option-label">
+                    <input type="radio" name="q5" value="a">
+                    a) {'a': 1, 'b': 2, 'c': 4}
+                </label>
+                <label class="option-label">
+                    <input type="radio" name="q5" value="b">
+                    b) {'a': 1, 'b': 3, 'c': 4}
+                </label>
+                <label class="option-label">
+                    <input type="radio" name="q5" value="c">
+                    c) {'b': 3, 'c': 4}
+                </label>
+                <label class="option-label">
+                    <input type="radio" name="q5" value="d">
+                    d) {'a': 1, 'b': [2, 3], 'c': 4}
+                </label>
+            </div>
+        </div>
+        
+        <hr>
+        
+        <div class="question">
+            <h2>Question 6</h2>
+            <p>Quel est le résultat de ce code utilisant <code>*args</code> et <code>**kwargs</code> ?</p>
+            <pre>def func(*args, **kwargs):
+    return len(args) + len(kwargs)
+
+resultat = func(1, 2, 3, nom="Alice", age=30)
+print(resultat)</pre>
+            <div class="options">
+                <label class="option-label">
+                    <input type="radio" name="q6" value="a">
+                    a) 3
+                </label>
+                <label class="option-label">
+                    <input type="radio" name="q6" value="b">
+                    b) 5
+                </label>
+                <label class="option-label">
+                    <input type="radio" name="q6" value="c">
+                    c) 2
+                </label>
+                <label class="option-label">
+                    <input type="radio" name="q6" value="d">
+                    d) TypeError
+                </label>
+            </div>
+        </div>
+        
+        <hr>
+        
+        <div class="question">
+            <h2>Question 7</h2>
+            <p>Qu'affichera ce code lors de l'utilisation de décorateurs ?</p>
+            <pre>def decorateur(func):
+    def wrapper(*args, **kwargs):
+        print("Avant")
+        resultat = func(*args, **kwargs)
+        print("Après")
+        return resultat
+    return wrapper
+
+@decorateur
+def saluer(nom):
+    print(f"Bonjour, {nom}")
+
+saluer("Monde")</pre>
+            <div class="options">
+                <label class="option-label">
+                    <input type="radio" name="q7" value="a">
+                    a) Bonjour, Monde
+                </label>
+                <label class="option-label">
+                    <input type="radio" name="q7" value="b">
+                    b) Avant<br>&nbsp;&nbsp;&nbsp;&nbsp;Bonjour, Monde<br>&nbsp;&nbsp;&nbsp;&nbsp;Après
+                </label>
+                <label class="option-label">
+                    <input type="radio" name="q7" value="c">
+                    c) Avant<br>&nbsp;&nbsp;&nbsp;&nbsp;Après<br>&nbsp;&nbsp;&nbsp;&nbsp;Bonjour, Monde
+                </label>
+                <label class="option-label">
+                    <input type="radio" name="q7" value="d">
+                    d) Avant<br>&nbsp;&nbsp;&nbsp;&nbsp;Après
+                </label>
+            </div>
+        </div>
+        
+        <hr>
+        
+        <div class="question">
+            <h2>Question 8</h2>
+            <p>Quelle est la sortie de ce code utilisant la fonction <code>zip</code> ?</p>
+            <pre>liste1 = [1, 2, 3, 4]
+liste2 = ['a', 'b', 'c']
+resultat = list(zip(liste1, liste2))
+print(resultat)</pre>
+            <div class="options">
+                <label class="option-label">
+                    <input type="radio" name="q8" value="a">
+                    a) [(1, 'a'), (2, 'b'), (3, 'c'), (4, None)]
+                </label>
+                <label class="option-label">
+                    <input type="radio" name="q8" value="b">
+                    b) [(1, 'a'), (2, 'b'), (3, 'c')]
+                </label>
+                <label class="option-label">
+                    <input type="radio" name="q8" value="c">
+                    c) [1, 2, 3, 4, 'a', 'b', 'c']
+                </label>
+                <label class="option-label">
+                    <input type="radio" name="q8" value="d">
+                    d) [(1, 2, 3, 4), ('a', 'b', 'c')]
+                </label>
+            </div>
+        </div>
+        
+        <hr>
+        
+        <div class="question">
+            <h2>Question 9</h2>
+            <p>Qu'affichera ce code d'héritage de classe ?</p>
+            <pre>class Parent:
+    def __init__(self):
+        self.valeur = "parent"
+    
+    def afficher(self):
+        print(self.valeur)
+
+class Enfant(Parent):
+    def __init__(self):
+        super().__init__()
+        self.valeur = "enfant"
+
+obj = Enfant()
+obj.afficher()</pre>
+            <div class="options">
+                <label class="option-label">
+                    <input type="radio" name="q9" value="a">
+                    a) parent
+                </label>
+                <label class="option-label">
+                    <input type="radio" name="q9" value="b">
+                    b) enfant
+                </label>
+                <label class="option-label">
+                    <input type="radio" name="q9" value="c">
+                    c) AttributeError
+                </label>
+                <label class="option-label">
+                    <input type="radio" name="q9" value="d">
+                    d) None
+                </label>
+            </div>
+        </div>
+        
+        <hr>
+        
+        <div class="question">
+            <h2>Question 10</h2>
+            <p>Quel est le résultat de cette combinaison lambda et map ?</p>
+            <pre>nombres = [1, 2, 3, 4, 5]
+resultat = list(map(lambda x: x**2 if x % 2 == 0 else x*3, nombres))
+print(resultat)</pre>
+            <div class="options">
+                <label class="option-label">
+                    <input type="radio" name="q10" value="a">
+                    a) [1, 4, 9, 16, 25]
+                </label>
+                <label class="option-label">
+                    <input type="radio" name="q10" value="b">
+                    b) [3, 4, 9, 16, 15]
+                </label>
+                <label class="option-label">
+                    <input type="radio" name="q10" value="c">
+                    c) [1, 4, 3, 16, 5]
+                </label>
+                <label class="option-label">
+                    <input type="radio" name="q10" value="d">
+                    d) [3, 4, 9, 16, 25]
+                </label>
+            </div>
+        </div>
+    </form>
+
+    <script>
+        // Handle answer selection
+        document.querySelectorAll('input[type="radio"]').forEach(radio => {
+            radio.addEventListener('change', function() {
+                // Remove selected class from all options in this question
+                const questionName = this.name;
+                document.querySelectorAll(`input[name="${questionName}"]`).forEach(r => {
+                    r.parentElement.classList.remove('selected');
+                });
+                
+                // Add selected class to chosen option
+                this.parentElement.classList.add('selected');
+                
+                // Update progress
+                updateProgress();
+            });
+        });
+
+        // Update progress bar
+        function updateProgress() {
+            const totalQuestions = 10;
+            const answeredQuestions = document.querySelectorAll('input[type="radio"]:checked').length;
+            const percentage = (answeredQuestions / totalQuestions) * 100;
+            
+            const progressBar = document.getElementById('progressBar');
+            progressBar.style.width = percentage + '%';
+            progressBar.textContent = Math.round(percentage) + '%';
+        }
+
+        // Reset quiz
+        function resetQuiz() {
+            if (confirm('Êtes-vous sûr de vouloir réinitialiser toutes vos réponses ?')) {
+                document.getElementById('quizForm').reset();
+                document.querySelectorAll('.option-label').forEach(label => {
+                    label.classList.remove('selected');
+                });
+                updateProgress();
+            }
+        }
+
+        // Set current date
+        window.addEventListener('load', function() {
+            const today = new Date().toISOString().split('T')[0];
+            document.querySelector('input[type="date"]').value = today;
+        });
+    </script>
+</body>
+</html>
