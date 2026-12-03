@@ -1,0 +1,509 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quiz Module 8 - Expressions Régulières en Python</title>
+    <style>
+        @media print {
+            body {
+                margin: 0;
+                padding: 20px;
+            }
+            .no-print {
+                display: none;
+            }
+            .selected {
+                background-color: #e3e3e3 !important;
+                print-color-adjust: exact;
+                -webkit-print-color-adjust: exact;
+            }
+        }
+        
+        body {
+            font-family: Arial, sans-serif;
+            line-height: 1.6;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+            color: #333;
+        }
+        
+        h1 {
+            color: #2c3e50;
+            border-bottom: 3px solid #3498db;
+            padding-bottom: 10px;
+            margin-bottom: 30px;
+        }
+        
+        h2 {
+            color: #34495e;
+            margin-top: 30px;
+            margin-bottom: 15px;
+        }
+        
+        .instructions {
+            background-color: #ecf0f1;
+            padding: 15px;
+            border-radius: 5px;
+            margin-bottom: 30px;
+            font-style: italic;
+        }
+        
+        .question {
+            margin-bottom: 25px;
+            page-break-inside: avoid;
+        }
+        
+        .code-block {
+            background-color: #f4f4f4;
+            padding: 10px;
+            border-radius: 5px;
+            font-family: 'Courier New', monospace;
+            margin: 10px 0;
+            overflow-x: auto;
+        }
+        
+        .options {
+            margin-left: 20px;
+            line-height: 2;
+        }
+        
+        .option-label {
+            display: block;
+            margin-bottom: 8px;
+            padding: 10px;
+            border: 2px solid #e0e0e0;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            user-select: none;
+        }
+        
+        .option-label:hover {
+            background-color: #f8f9fa;
+            border-color: #3498db;
+        }
+        
+        .option-label.selected {
+            background-color: #e3f2fd;
+            border-color: #3498db;
+            font-weight: bold;
+        }
+        
+        input[type="radio"] {
+            display: none;
+        }
+        
+        pre {
+            background-color: #f4f4f4;
+            padding: 10px;
+            border-radius: 5px;
+            overflow-x: auto;
+            margin: 10px 0;
+            white-space: pre-wrap;
+        }
+        
+        code {
+            background-color: #f4f4f4;
+            padding: 2px 4px;
+            border-radius: 3px;
+            font-family: 'Courier New', monospace;
+        }
+        
+        .student-info {
+            border: 1px solid #ddd;
+            padding: 20px;
+            margin-bottom: 30px;
+            border-radius: 5px;
+        }
+        
+        .student-info input {
+            border: none;
+            border-bottom: 1px solid #666;
+            padding: 5px;
+            font-size: 16px;
+            width: 300px;
+        }
+        
+        .student-info p {
+            margin: 10px 0;
+        }
+        
+        .button-container {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+        
+        .button {
+            background-color: #3498db;
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16;
+        }
+        
+        .button:hover {
+            background-color: #2980b9;
+        }
+        
+        .reset-button {
+            background-color: #95a5a6;
+        }
+        
+        .reset-button:hover {
+            background-color: #7f8c8d;
+        }
+        
+        hr {
+            margin: 20px 0;
+            border: none;
+            border-top: 1px solid #ddd;
+        }
+        
+        .progress {
+            background-color: #f0f0f0;
+            border-radius: 10px;
+            height: 20px;
+            margin-bottom: 20px;
+            overflow: hidden;
+        }
+        
+        .progress-bar {
+            background-color: #3498db;
+            height: 100%;
+            width: 0%;
+            transition: width 0.3s ease;
+            text-align: center;
+            line-height: 20px;
+            color: white;
+            font-size: 12px;
+        }
+    </style>
+</head>
+<body>
+    <div class="button-container no-print">
+        <button class="button" onclick="window.print()">Imprimer / Sauvegarder en PDF</button>
+        <button class="button reset-button" onclick="resetQuiz()">Réinitialiser</button>
+    </div>
+    
+    <h1>Quiz Module 8 - Expressions Régulières en Python</h1>
+    
+    <div class="student-info">
+        <p><strong>Nom :</strong> <input type="text" placeholder="Entrez votre nom"></p>
+        <p><strong>Date :</strong> <input type="date"></p>
+    </div>
+    
+    <div class="progress no-print">
+        <div class="progress-bar" id="progressBar">0%</div>
+    </div>
+    
+    <div class="instructions">
+        <strong>Instructions :</strong> Pour chaque question, cliquez sur la réponse de votre choix. Votre sélection sera mise en évidence. Vous pouvez changer votre réponse à tout moment.
+    </div>
+    
+    <form id="quizForm">
+        <div class="question">
+            <h2>Question 1</h2>
+            <p>Que signifie le métacaractère <code>.</code> dans une expression régulière ?</p>
+            <div class="options">
+                <label class="option-label">
+                    <input type="radio" name="q1" value="a">
+                    a) Un point littéral
+                </label>
+                <label class="option-label">
+                    <input type="radio" name="q1" value="b">
+                    b) N'importe quel caractère sauf nouvelle ligne
+                </label>
+                <label class="option-label">
+                    <input type="radio" name="q1" value="c">
+                    c) Un caractère d'espacement
+                </label>
+                <label class="option-label">
+                    <input type="radio" name="q1" value="d">
+                    d) La fin d'une phrase
+                </label>
+            </div>
+        </div>
+        
+        <hr>
+        
+        <div class="question">
+            <h2>Question 2</h2>
+            <p>Comment échapper un point pour qu'il soit traité comme un caractère littéral ?</p>
+            <div class="options">
+                <label class="option-label">
+                    <input type="radio" name="q2" value="a">
+                    a) <code>.</code>
+                </label>
+                <label class="option-label">
+                    <input type="radio" name="q2" value="b">
+                    b) <code>\.</code>
+                </label>
+                <label class="option-label">
+                    <input type="radio" name="q2" value="c">
+                    c) <code>[.]</code>
+                </label>
+                <label class="option-label">
+                    <input type="radio" name="q2" value="d">
+                    d) <code>\.</code> ou <code>[.]</code>
+                </label>
+            </div>
+        </div>
+        
+        <hr>
+        
+        <div class="question">
+            <h2>Question 3</h2>
+            <p>Que fait le quantificateur <code>+</code> dans une expression régulière ?</p>
+            <div class="options">
+                <label class="option-label">
+                    <input type="radio" name="q3" value="a">
+                    a) 0 ou plus de répétitions
+                </label>
+                <label class="option-label">
+                    <input type="radio" name="q3" value="b">
+                    b) 1 ou plus de répétitions
+                </label>
+                <label class="option-label">
+                    <input type="radio" name="q3" value="c">
+                    c) 0 ou 1 répétition
+                </label>
+                <label class="option-label">
+                    <input type="radio" name="q3" value="d">
+                    d) Exactement 1 répétition
+                </label>
+            </div>
+        </div>
+        
+        <hr>
+        
+        <div class="question">
+            <h2>Question 4</h2>
+            <p>Quel motif regex correspond à <strong>exactement</strong> 3 chiffres consécutifs ?</p>
+            <div class="options">
+                <label class="option-label">
+                    <input type="radio" name="q4" value="a">
+                    a) <code>\d+</code>
+                </label>
+                <label class="option-label">
+                    <input type="radio" name="q4" value="b">
+                    b) <code>\d{3}</code>
+                </label>
+                <label class="option-label">
+                    <input type="radio" name="q4" value="c">
+                    c) <code>\d*</code>
+                </label>
+                <label class="option-label">
+                    <input type="radio" name="q4" value="d">
+                    d) <code>[0-9]{3}</code>
+                </label>
+            </div>
+        </div>
+        
+        <hr>
+        
+        <div class="question">
+            <h2>Question 5</h2>
+            <p>Que signifie <code>^</code> et <code>$</code> dans une expression régulière ?</p>
+            <div class="options">
+                <label class="option-label">
+                    <input type="radio" name="q5" value="a">
+                    a) Début et fin de mot
+                </label>
+                <label class="option-label">
+                    <input type="radio" name="q5" value="b">
+                    b) Début et fin de chaîne
+                </label>
+                <label class="option-label">
+                    <input type="radio" name="q5" value="c">
+                    c) Négation et assertion
+                </label>
+                <label class="option-label">
+                    <input type="radio" name="q5" value="d">
+                    d) Caractères spéciaux sans signification
+                </label>
+            </div>
+        </div>
+        
+        <hr>
+        
+        <div class="question">
+            <h2>Question 6</h2>
+            <p>Que fait la classe de caractères <code>[^abc]</code> ?</p>
+            <div class="options">
+                <label class="option-label">
+                    <input type="radio" name="q6" value="a">
+                    a) Correspond à a, b, ou c
+                </label>
+                <label class="option-label">
+                    <input type="radio" name="q6" value="b">
+                    b) Correspond à tout caractère sauf a, b, ou c
+                </label>
+                <label class="option-label">
+                    <input type="radio" name="q6" value="c">
+                    c) Correspond au début de a, b, ou c
+                </label>
+                <label class="option-label">
+                    <input type="radio" name="q6" value="d">
+                    d) Correspond à la séquence exacte "abc"
+                </label>
+            </div>
+        </div>
+        
+        <hr>
+        
+        <div class="question">
+            <h2>Question 7</h2>
+            <p>Quelle fonction utilise-t-on pour capturer des groupes dans un motif regex ?</p>
+            <div class="options">
+                <label class="option-label">
+                    <input type="radio" name="q7" value="a">
+                    a) <code>re.find()</code>
+                </label>
+                <label class="option-label">
+                    <input type="radio" name="q7" value="b">
+                    b) <code>re.search()</code>
+                </label>
+                <label class="option-label">
+                    <input type="radio" name="q7" value="c">
+                    c) <code>re.groups()</code>
+                </label>
+                <label class="option-label">
+                    <input type="radio" name="q7" value="d">
+                    d) <code>re.capture()</code>
+                </label>
+            </div>
+        </div>
+        
+        <hr>
+        
+        <div class="question">
+            <h2>Question 8</h2>
+            <p>Quel est l'avantage d'utiliser des chaînes brutes (raw strings) avec les regex ?</p>
+            <div class="options">
+                <label class="option-label">
+                    <input type="radio" name="q8" value="a">
+                    a) Elles sont plus rapides à exécuter
+                </label>
+                <label class="option-label">
+                    <input type="radio" name="q8" value="b">
+                    b) Elles évitent le double échappement des backslashes
+                </label>
+                <label class="option-label">
+                    <input type="radio" name="q8" value="c">
+                    c) Elles permettent d'utiliser des caractères Unicode
+                </label>
+                <label class="option-label">
+                    <input type="radio" name="q8" value="d">
+                    d) Elles sont obligatoires pour les expressions régulières
+                </label>
+            </div>
+        </div>
+        
+        <hr>
+        
+        <div class="question">
+            <h2>Question 9</h2>
+            <p>Dans le code suivant, que fait <code>matches.group(1)</code> ?</p>
+            <div class="code-block">
+matches = re.search(r"^(.+), (.+)$", "Dupont, Pierre")
+print(matches.group(1))
+            </div>
+            <div class="options">
+                <label class="option-label">
+                    <input type="radio" name="q9" value="a">
+                    a) Affiche "Dupont, Pierre"
+                </label>
+                <label class="option-label">
+                    <input type="radio" name="q9" value="b">
+                    b) Affiche "Dupont"
+                </label>
+                <label class="option-label">
+                    <input type="radio" name="q9" value="c">
+                    c) Affiche "Pierre"
+                </label>
+                <label class="option-label">
+                    <input type="radio" name="q9" value="d">
+                    d) Génère une erreur
+                </label>
+            </div>
+        </div>
+        
+        <hr>
+        
+        <div class="question">
+            <h2>Question 10</h2>
+            <p>Quel motif regex valide une adresse email de base se terminant par ".ca" ?</p>
+            <div class="options">
+                <label class="option-label">
+                    <input type="radio" name="q10" value="a">
+                    a) <code>^.+@.+.ca$</code>
+                </label>
+                <label class="option-label">
+                    <input type="radio" name="q10" value="b">
+                    b) <code>^\\w+@\\w+\\.ca$</code>
+                </label>
+                <label class="option-label">
+                    <input type="radio" name="q10" value="c">
+                    c) <code>^[^@]+@[^@]+\\.ca$</code>
+                </label>
+                <label class="option-label">
+                    <input type="radio" name="q10" value="d">
+                    d) <code>r"^\\w+@\\w+\\.ca$"</code>
+                </label>
+            </div>
+        </div>
+    </form>
+
+    <script>
+        // Gestion de la sélection des réponses
+        document.querySelectorAll('input[type="radio"]').forEach(radio => {
+            radio.addEventListener('change', function() {
+                // Retirer la classe selected de toutes les options de cette question
+                const questionName = this.name;
+                document.querySelectorAll(`input[name="${questionName}"]`).forEach(r => {
+                    r.parentElement.classList.remove('selected');
+                });
+                
+                // Ajouter la classe selected à l'option choisie
+                this.parentElement.classList.add('selected');
+                
+                // Mettre à jour la progression
+                updateProgress();
+            });
+        });
+
+        // Mettre à jour la barre de progression
+        function updateProgress() {
+            const totalQuestions = 10;
+            const answeredQuestions = document.querySelectorAll('input[type="radio"]:checked').length;
+            const percentage = (answeredQuestions / totalQuestions) * 100;
+            
+            const progressBar = document.getElementById('progressBar');
+            progressBar.style.width = percentage + '%';
+            progressBar.textContent = Math.round(percentage) + '%';
+        }
+
+        // Réinitialiser le quiz
+        function resetQuiz() {
+            if (confirm('Êtes-vous sûr de vouloir réinitialiser toutes vos réponses ?')) {
+                document.getElementById('quizForm').reset();
+                document.querySelectorAll('.option-label').forEach(label => {
+                    label.classList.remove('selected');
+                });
+                updateProgress();
+            }
+        }
+
+        // Définir la date du jour par défaut
+        window.addEventListener('load', function() {
+            const today = new Date().toISOString().split('T')[0];
+            document.querySelector('input[type="date"]').value = today;
+        });
+    </script>
+</body>
+</html>

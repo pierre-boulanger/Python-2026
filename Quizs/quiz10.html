@@ -1,0 +1,505 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quiz Module 10 - Sujets Additionnels</title>
+    <style>
+        @media print {
+            body {
+                margin: 0;
+                padding: 20px;
+            }
+            .no-print {
+                display: none;
+            }
+            .selected {
+                background-color: #e3e3e3 !important;
+                print-color-adjust: exact;
+                -webkit-print-color-adjust: exact;
+            }
+        }
+        
+        body {
+            font-family: Arial, sans-serif;
+            line-height: 1.6;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+            color: #333;
+        }
+        
+        h1 {
+            color: #2c3e50;
+            border-bottom: 3px solid #3498db;
+            padding-bottom: 10px;
+            margin-bottom: 30px;
+        }
+        
+        h2 {
+            color: #34495e;
+            margin-top: 30px;
+            margin-bottom: 15px;
+        }
+        
+        .instructions {
+            background-color: #ecf0f1;
+            padding: 15px;
+            border-radius: 5px;
+            margin-bottom: 30px;
+            font-style: italic;
+        }
+        
+        .question {
+            margin-bottom: 25px;
+            page-break-inside: avoid;
+        }
+        
+        .code-block {
+            background-color: #f4f4f4;
+            padding: 10px;
+            border-radius: 5px;
+            font-family: 'Courier New', monospace;
+            margin: 10px 0;
+            overflow-x: auto;
+        }
+        
+        .options {
+            margin-left: 20px;
+            line-height: 2;
+        }
+        
+        .option-label {
+            display: block;
+            margin-bottom: 8px;
+            padding: 10px;
+            border: 2px solid #e0e0e0;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            user-select: none;
+        }
+        
+        .option-label:hover {
+            background-color: #f8f9fa;
+            border-color: #3498db;
+        }
+        
+        .option-label.selected {
+            background-color: #e3f2fd;
+            border-color: #3498db;
+            font-weight: bold;
+        }
+        
+        input[type="radio"] {
+            display: none;
+        }
+        
+        pre {
+            background-color: #f4f4f4;
+            padding: 10px;
+            border-radius: 5px;
+            overflow-x: auto;
+            margin: 10px 0;
+            white-space: pre-wrap;
+        }
+        
+        code {
+            background-color: #f4f4f4;
+            padding: 2px 4px;
+            border-radius: 3px;
+            font-family: 'Courier New', monospace;
+        }
+        
+        .student-info {
+            border: 1px solid #ddd;
+            padding: 20px;
+            margin-bottom: 30px;
+            border-radius: 5px;
+        }
+        
+        .student-info input {
+            border: none;
+            border-bottom: 1px solid #666;
+            padding: 5px;
+            font-size: 16px;
+            width: 300px;
+        }
+        
+        .student-info p {
+            margin: 10px 0;
+        }
+        
+        .button-container {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+        
+        .button {
+            background-color: #3498db;
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16;
+        }
+        
+        .button:hover {
+            background-color: #2980b9;
+        }
+        
+        .reset-button {
+            background-color: #95a5a6;
+        }
+        
+        .reset-button:hover {
+            background-color: #7f8c8d;
+        }
+        
+        hr {
+            margin: 20px 0;
+            border: none;
+            border-top: 1px solid #ddd;
+        }
+        
+        .progress {
+            background-color: #f0f0f0;
+            border-radius: 10px;
+            height: 20px;
+            margin-bottom: 20px;
+            overflow: hidden;
+        }
+        
+        .progress-bar {
+            background-color: #3498db;
+            height: 100%;
+            width: 0%;
+            transition: width 0.3s ease;
+            text-align: center;
+            line-height: 20px;
+            color: white;
+            font-size: 12px;
+        }
+    </style>
+</head>
+<body>
+    <div class="button-container no-print">
+        <button class="button" onclick="window.print()">Imprimer / Sauvegarder en PDF</button>
+        <button class="button reset-button" onclick="resetQuiz()">Réinitialiser</button>
+    </div>
+    
+    <h1>Quiz Module 10 - Sujets Additionnels</h1>
+    
+    <div class="student-info">
+        <p><strong>Nom :</strong> <input type="text" placeholder="Entrez votre nom"></p>
+        <p><strong>Date :</strong> <input type="date"></p>
+    </div>
+    
+    <div class="progress no-print">
+        <div class="progress-bar" id="progressBar">0%</div>
+    </div>
+    
+    <div class="instructions">
+        <strong>Instructions :</strong> Pour chaque question, cliquez sur la réponse de votre choix. Votre sélection sera mise en évidence. Vous pouvez changer votre réponse à tout moment.
+    </div>
+    
+    <form id="quizForm">
+        <div class="question">
+            <h2>Question 1</h2>
+            <p>Quelle est la principale caractéristique d'un set (ensemble) en Python ?</p>
+            <div class="options">
+                <label class="option-label">
+                    <input type="radio" name="q1" value="a">
+                    a) Il peut contenir des éléments dupliqués
+                </label>
+                <label class="option-label">
+                    <input type="radio" name="q1" value="b">
+                    b) Il élimine automatiquement les doublons
+                </label>
+                <label class="option-label">
+                    <input type="radio" name="q1" value="c">
+                    c) Il maintient l'ordre d'insertion
+                </label>
+                <label class="option-label">
+                    <input type="radio" name="q1" value="d">
+                    d) Il ne peut contenir que des nombres
+                </label>
+            </div>
+        </div>
+        
+        <hr>
+        
+        <div class="question">
+            <h2>Question 2</h2>
+            <p>Quel mot-clé permet de modifier une variable globale à l'intérieur d'une fonction ?</p>
+            <div class="options">
+                <label class="option-label">
+                    <input type="radio" name="q2" value="a">
+                    a) <code>global</code>
+                </label>
+                <label class="option-label">
+                    <input type="radio" name="q2" value="b">
+                    b) <code>nonlocal</code>
+                </label>
+                <label class="option-label">
+                    <input type="radio" name="q2" value="c">
+                    c) <code>public</code>
+                </label>
+                <label class="option-label">
+                    <input type="radio" name="q2" value="d">
+                    d) <code>extern</code>
+                </label>
+            </div>
+        </div>
+        
+        <hr>
+        
+        <div class="question">
+            <h2>Question 3</h2>
+            <p>Quelle est la convention de nommage pour les constantes en Python ?</p>
+            <div class="options">
+                <label class="option-label">
+                    <input type="radio" name="q3" value="a">
+                    a) camelCase
+                </label>
+                <label class="option-label">
+                    <input type="radio" name="q3" value="b">
+                    b) snake_case
+                </label>
+                <label class="option-label">
+                    <input type="radio" name="q3" value="c">
+                    c) UPPER_CASE
+                </label>
+                <label class="option-label">
+                    <input type="radio" name="q3" value="d">
+                    d) PascalCase
+                </label>
+            </div>
+        </div>
+        
+        <hr>
+        
+        <div class="question">
+            <h2>Question 4</h2>
+            <p>Que fait l'annotation de type <code>-> None</code> dans une fonction ?</p>
+            <div class="options">
+                <label class="option-label">
+                    <input type="radio" name="q4" value="a">
+                    a) Indique que la fonction retourne un objet vide
+                </label>
+                <label class="option-label">
+                    <input type="radio" name="q4" value="b">
+                    b) Indique que la fonction ne retourne rien
+                </label>
+                <label class="option-label">
+                    <input type="radio" name="q4" value="c">
+                    c) Indique une erreur dans la fonction
+                </label>
+                <label class="option-label">
+                    <input type="radio" name="q4" value="d">
+                    d) Indique que la fonction est désactivée
+                </label>
+            </div>
+        </div>
+        
+        <hr>
+        
+        <div class="question">
+            <h2>Question 5</h2>
+            <p>Comment accède-t-on à la docstring d'une fonction en Python ?</p>
+            <div class="options">
+                <label class="option-label">
+                    <input type="radio" name="q5" value="a">
+                    a) <code>fonction.doc</code>
+                </label>
+                <label class="option-label">
+                    <input type="radio" name="q5" value="b">
+                    b) <code>fonction.__doc__</code>
+                </label>
+                <label class="option-label">
+                    <input type="radio" name="q5" value="c">
+                    c) <code>fonction.docstring</code>
+                </label>
+                <label class="option-label">
+                    <input type="radio" name="q5" value="d">
+                    d) <code>fonction.__docstring__</code>
+                </label>
+            </div>
+        </div>
+        
+        <hr>
+        
+        <div class="question">
+            <h2>Question 6</h2>
+            <p>Quel module Python permet de créer facilement des interfaces en ligne de commande ?</p>
+            <div class="options">
+                <label class="option-label">
+                    <input type="radio" name="q6" value="a">
+                    a) <code>sys</code>
+                </label>
+                <label class="option-label">
+                    <input type="radio" name="q6" value="b">
+                    b) <code>argparse</code>
+                </label>
+                <label class="option-label">
+                    <input type="radio" name="q6" value="c">
+                    c) <code>os</code>
+                </label>
+                <label class="option-label">
+                    <input type="radio" name="q6" value="d">
+                    d) <code>cmdline</code>
+                </label>
+            </div>
+        </div>
+        
+        <hr>
+        
+        <div class="question">
+            <h2>Question 7</h2>
+            <p>Que fait l'opérateur <code>*</code> dans <code>fonction(*args)</code> ?</p>
+            <div class="options">
+                <label class="option-label">
+                    <input type="radio" name="q7" value="a">
+                    a) Multiplie tous les arguments
+                </label>
+                <label class="option-label">
+                    <input type="radio" name="q7" value="b">
+                    b) Déballe (unpacks) une liste en arguments séparés
+                </label>
+                <label class="option-label">
+                    <input type="radio" name="q7" value="c">
+                    c) Crée une copie des arguments
+                </label>
+                <label class="option-label">
+                    <input type="radio" name="q7" value="d">
+                    d) Ignore les arguments
+                </label>
+            </div>
+        </div>
+        
+        <hr>
+        
+        <div class="question">
+            <h2>Question 8</h2>
+            <p>Quelle fonction applique une fonction à tous les éléments d'une liste ?</p>
+            <div class="options">
+                <label class="option-label">
+                    <input type="radio" name="q8" value="a">
+                    a) <code>filter()</code>
+                </label>
+                <label class="option-label">
+                    <input type="radio" name="q8" value="b">
+                    b) <code>map()</code>
+                </label>
+                <label class="option-label">
+                    <input type="radio" name="q8" value="c">
+                    c) <code>reduce()</code>
+                </label>
+                <label class="option-label">
+                    <input type="radio" name="q8" value="d">
+                    d) <code>apply()</code>
+                </label>
+            </div>
+        </div>
+        
+        <hr>
+        
+        <div class="question">
+            <h2>Question 9</h2>
+            <p>Que fait la fonction <code>enumerate()</code> ?</p>
+            <div class="options">
+                <label class="option-label">
+                    <input type="radio" name="q9" value="a">
+                    a) Compte le nombre d'éléments dans une liste
+                </label>
+                <label class="option-label">
+                    <input type="radio" name="q9" value="b">
+                    b) Retourne les indices et valeurs d'une séquence
+                </label>
+                <label class="option-label">
+                    <input type="radio" name="q9" value="c">
+                    c) Trie une liste par ordre alphabétique
+                </label>
+                <label class="option-label">
+                    <input type="radio" name="q9" value="d">
+                    d) Supprime les doublons d'une liste
+                </label>
+            </div>
+        </div>
+        
+        <hr>
+        
+        <div class="question">
+            <h2>Question 10</h2>
+            <p>Quelle est la différence principale entre un generator et une liste ?</p>
+            <div class="options">
+                <label class="option-label">
+                    <input type="radio" name="q10" value="a">
+                    a) Un generator est plus rapide
+                </label>
+                <label class="option-label">
+                    <input type="radio" name="q10" value="b">
+                    b) Un generator utilise moins de mémoire car il génère les éléments à la demande
+                </label>
+                <label class="option-label">
+                    <input type="radio" name="q10" value="c">
+                    c) Un generator peut seulement contenir des nombres
+                </label>
+                <label class="option-label">
+                    <input type="radio" name="q10" value="d">
+                    d) Il n'y a aucune différence
+                </label>
+            </div>
+        </div>
+    </form>
+
+    <script>
+        // Gestion de la sélection des réponses
+        document.querySelectorAll('input[type="radio"]').forEach(radio => {
+            radio.addEventListener('change', function() {
+                // Retirer la classe selected de toutes les options de cette question
+                const questionName = this.name;
+                document.querySelectorAll(`input[name="${questionName}"]`).forEach(r => {
+                    r.parentElement.classList.remove('selected');
+                });
+                
+                // Ajouter la classe selected à l'option choisie
+                this.parentElement.classList.add('selected');
+                
+                // Mettre à jour la progression
+                updateProgress();
+            });
+        });
+
+        // Mettre à jour la barre de progression
+        function updateProgress() {
+            const totalQuestions = 10;
+            const answeredQuestions = document.querySelectorAll('input[type="radio"]:checked').length;
+            const percentage = (answeredQuestions / totalQuestions) * 100;
+            
+            const progressBar = document.getElementById('progressBar');
+            progressBar.style.width = percentage + '%';
+            progressBar.textContent = Math.round(percentage) + '%';
+        }
+
+        // Réinitialiser le quiz
+        function resetQuiz() {
+            if (confirm('Êtes-vous sûr de vouloir réinitialiser toutes vos réponses ?')) {
+                document.getElementById('quizForm').reset();
+                document.querySelectorAll('.option-label').forEach(label => {
+                    label.classList.remove('selected');
+                });
+                updateProgress();
+            }
+        }
+
+        // Définir la date du jour par défaut
+        window.addEventListener('load', function() {
+            const today = new Date().toISOString().split('T')[0];
+            document.querySelector('input[type="date"]').value = today;
+        });
+    </script>
+</body>
+</html>
